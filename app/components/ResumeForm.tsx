@@ -9,9 +9,9 @@ import {
   transition,
   viewport,
 } from '@/lib/animation-settings';
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { sendResume } from '../actions/sendResume';
-import { Turnstile } from '@marsidev/react-turnstile';
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 
 const statusStyles = {
   error: 'bg-(--color-error)/10 border-(--color-error)',
@@ -27,6 +27,7 @@ const ResumeForm = ({ ...delegated }) => {
   });
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [widgetTheme, setWidgetTheme] = useState<'light' | 'dark'>('light');
+  const turnstileRef = useRef<TurnstileInstance | undefined>(undefined);
 
   useEffect(() => {
     const checkTheme = () => {
@@ -60,15 +61,20 @@ const ResumeForm = ({ ...delegated }) => {
 
     formData.append('turnstileToken', turnstileToken);
     startTransition(async () => {
-      const result = await sendResume(formData);
+      try {
+        const result = await sendResume(formData);
 
-      if (result?.error) {
-        setState({ message: result.error, result: 'error' });
-      } else {
-        setState({
-          message: 'Resume sent!, Check your inbox.',
-          result: 'success',
-        });
+        if (result?.error) {
+          setState({ message: result.error, result: 'error' });
+        } else {
+          setState({
+            message: 'Resume sent!, Check your inbox.',
+            result: 'success',
+          });
+        }
+      } finally {
+        setTurnstileToken(null);
+        turnstileRef.current?.reset();
       }
     });
   };
@@ -106,9 +112,12 @@ const ResumeForm = ({ ...delegated }) => {
           </p>
         )}
         <Turnstile
+          ref={turnstileRef}
           options={{ theme: widgetTheme, size: 'flexible' }}
           siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
           onSuccess={(token) => setTurnstileToken(token)}
+          onExpire={() => setTurnstileToken(null)}
+          onError={() => setTurnstileToken(null)}
         />
         <Button disabled={isPending} className="flex-1" type="primary">
           <Send size={16} />

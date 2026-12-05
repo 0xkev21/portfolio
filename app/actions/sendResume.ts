@@ -5,7 +5,7 @@ import ResumeEmail from '../components/ResumeEmail';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 import { headers } from 'next/headers';
-import { getStore } from '@netlify/blobs';
+import { get } from '@vercel/blob';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -16,7 +16,18 @@ const rateLimit = new Ratelimit({
 
 export async function sendResume(formData: FormData) {
   try {
-    const turnstileToken = formData.get('turnstileToken');
+    const rawName = formData.get('name');
+    const rawEmail = formData.get('email');
+    const name = typeof rawName === 'string' ? rawName.trim() : '';
+    const email = typeof rawEmail === 'string' ? rawEmail.trim() : '';
+
+    if (!name || !email) {
+      return { error: 'Name and email are required.' };
+    }
+
+    const rawTurnstileToken = formData.get('turnstileToken');
+    const turnstileToken =
+      typeof rawTurnstileToken === 'string' ? rawTurnstileToken.trim() : '';
     if (!turnstileToken) {
       return { error: 'Security token missing.' };
     }
@@ -28,7 +39,10 @@ export async function sendResume(formData: FormData) {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
         },
-        body: `secret=${process.env.TURNSTILE_SECRET_KEY}&response=${turnstileToken}`,
+        body: new URLSearchParams({
+          secret: process.env.TURNSTILE_SECRET_KEY ?? '',
+          response: turnstileToken,
+        }),
       },
     );
     const verification = await verifyResponse.json();
@@ -50,32 +64,28 @@ export async function sendResume(formData: FormData) {
       };
     }
 
-    const name = formData.get('name') as string;
-    const email = formData.get('email') as string;
-
-    if (!name || !email) {
-      return { error: 'Name and email are required' };
+    const blobPath = process.env.RESUME_BLOB_PATHNAME || 'kev_resume.pdf';
+    const blob = await get(blobPath, { access: 'private' });
+    if (!blob || blob.statusCode !== 200 || !blob.stream) {
+      throw new Error(`Resume file not found in Vercel Blob (${blobPath}).`);
     }
-
-    const blobStore = getStore('portfolio-assets');
-
-    const arrayBuffer = await blobStore.get('kev_resume.pdf', {
-      type: 'arrayBuffer',
-    });
-    if (!arrayBuffer) {
-      throw new Error('Resume file not found in Netlify Blobs.');
-    }
+    const arrayBuffer = await new Response(blob.stream).arrayBuffer();
     const pdfBuffer = Buffer.from(arrayBuffer);
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Kev <noreply@hellokev.me>',
       to: email,
       subject: "Here's my resume, as requested",
-      react: ResumeEmail({ name: name }),
+      react: ResumeEmail({ name }),
       attachments: [{ filename: 'Kev_Resume.pdf', content: pdfBuffer }],
       replyTo: 'contact@hellokev.me',
       bcc: 'contact@hellokev.me',
     });
+
+    if (error) {
+      console.error('Resend error:', error);
+      return { error: 'Failed to send resume email.' };
+    }
 
     return { success: true };
   } catch (error) {
