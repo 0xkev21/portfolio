@@ -2,6 +2,7 @@ import matter from 'gray-matter';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { FEATURED_PROJECT_SLUGS } from './data';
+import { getChromeWebStoreUserLabel } from './live-stats';
 
 export interface ProjectFrontmatter {
   title: string;
@@ -10,6 +11,7 @@ export interface ProjectFrontmatter {
   imagePath: string;
   github?: string;
   live?: string;
+  chromeWebStoreId?: string;
   userCount?: string;
   isFeatured?: boolean;
   prior?: number;
@@ -25,25 +27,47 @@ const featuredOrderMap = new Map<string, number>(
   FEATURED_PROJECT_SLUGS.map((slug, idx) => [slug, idx]),
 );
 
-export const getProjectList = async (): Promise<ProjectSummary[]> => {
-  const projects: ProjectSummary[] = [];
+async function resolveLiveFrontmatter(
+  frontmatter: ProjectFrontmatter,
+): Promise<ProjectFrontmatter> {
+  if (!frontmatter.chromeWebStoreId) {
+    return frontmatter;
+  }
 
+  const liveLabel = await getChromeWebStoreUserLabel(
+    frontmatter.chromeWebStoreId,
+  );
+  if (!liveLabel) {
+    return frontmatter;
+  }
+
+  return {
+    ...frontmatter,
+    userCount: liveLabel,
+  };
+}
+
+export const getProjectList = async (): Promise<ProjectSummary[]> => {
   const fileNames = (await readDir('/projects')).filter((name) =>
     name.endsWith('.mdx'),
   );
 
-  for (const fileName of fileNames) {
-    const rawContent = await readFile(`/projects/${fileName}`);
-    const { data } = matter(rawContent);
-    const slug = fileName.replace(/\.mdx$/, '');
-    const frontmatter = data as ProjectFrontmatter;
+  const projects = await Promise.all(
+    fileNames.map(async (fileName) => {
+      const rawContent = await readFile(`/projects/${fileName}`);
+      const { data } = matter(rawContent);
+      const slug = fileName.replace(/\.mdx$/, '');
+      const frontmatter = await resolveLiveFrontmatter(
+        data as ProjectFrontmatter,
+      );
 
-    projects.push({
-      slug,
-      frontmatter,
-      isFeatured: featuredOrderMap.has(slug),
-    });
-  }
+      return {
+        slug,
+        frontmatter,
+        isFeatured: featuredOrderMap.has(slug),
+      };
+    }),
+  );
 
   return projects.sort((a, b) => {
     const aFeatIdx = featuredOrderMap.get(a.slug);
@@ -81,8 +105,9 @@ export const getProject = async (
 ): Promise<{ frontmatter: ProjectFrontmatter; content: string }> => {
   const rawContent = await readFile(`/projects/${slug}.mdx`);
   const { data, content } = matter(rawContent);
+  const frontmatter = await resolveLiveFrontmatter(data as ProjectFrontmatter);
   return {
-    frontmatter: data as ProjectFrontmatter,
+    frontmatter,
     content,
   };
 };

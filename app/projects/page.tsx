@@ -5,6 +5,8 @@ import MaxWidthWrapper from '../components/MaxWidthWrapper';
 import ProjectsDirectory from './ProjectsDirectory';
 import { getProjectList } from '@/lib/file-helpers';
 
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   title: 'Projects',
   description:

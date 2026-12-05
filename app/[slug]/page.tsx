@@ -10,6 +10,8 @@ import Image from 'next/image';
 import { Metadata, ResolvingMetadata } from 'next';
 import { mdxComponents } from './components/mdx-components';
 
+export const revalidate = 86400;
+
 export async function generateStaticParams() {
   const projects = await getProjectList();
   return projects.map((project) => ({

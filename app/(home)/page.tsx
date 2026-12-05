@@ -8,6 +8,8 @@ import ResumeSection from '../components/ResumeSection';
 import Section from '../components/Section';
 import Skills from '../components/Skills';
 
+export const revalidate = 86400;
+
 const HomePage = async () => {
   return (
     <>
