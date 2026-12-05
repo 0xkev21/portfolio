@@ -517,7 +517,7 @@ export default function AudioVisualizerDemo({
     <div
       role="tablist"
       aria-label="Audio input mode"
-      className="inline-flex rounded-lg border border-(--color-border) bg-(--background) p-0.5"
+      className="inline-flex max-w-full flex-wrap rounded-lg border border-(--color-border) bg-(--background) p-0.5"
     >
       {(
         [

@@ -20,7 +20,7 @@ type StoryButtonProps = ComingSoonProps | ActiveStoryProps;
 const StoryButton = (props: StoryButtonProps) => {
   if (props.isComing) {
     return (
-      <div className="flex-1 w-24 md:w-28 flex-col items-center gap-2 cursor-pointer">
+      <div className="flex flex-1 w-24 md:w-28 flex-col items-center gap-2 cursor-pointer">
         <div className="text-3xl text-(--color-border) flex items-center justify-center border-2 border-(--color-border) rounded-full w-24 aspect-square">
           +
         </div>
@@ -35,8 +35,9 @@ const StoryButton = (props: StoryButtonProps) => {
   const { title, issuer, imagePath, handleClick, isSeen } = props;
   return (
     <button
+      type="button"
       onClick={handleClick}
-      className="flex-1 md:w-28 w-24 flex-col items-center gap-2 cursor-pointer"
+      className="flex flex-1 md:w-28 w-24 flex-col items-center gap-2 cursor-pointer"
     >
       <div
         className={`border-2 ${isSeen ? 'border-(--color-border)' : 'border-(--color-primary)'} rounded-full overflow-clip w-24 aspect-square`}
@@ -51,7 +52,7 @@ const StoryButton = (props: StoryButtonProps) => {
           />
         </motion.div>
       </div>
-      <div className="md:text-sm text-xs">
+      <div className="md:text-sm text-center text-xs">
         <p className="font-bold">{title}</p>
         <p className="font-light">{issuer}</p>
       </div>

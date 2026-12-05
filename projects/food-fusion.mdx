@@ -1,6 +1,6 @@
 ---
 title: "FoodFusion"
-description: "A full-stack, server-rendered culinary platform engineered purely with PHP and MySQL."
+description: "A server-rendered recipe and community site built with PHP and MySQL."
 tech: ["PHP", "MySQL", "JavaScript"]
 github: "https://github.com/0xkev21/FoodFusion"
 live: "https://foodfusion.infy.click"
@@ -9,17 +9,14 @@ isFeatured: true
 prior: 2
 ---
 
-While modern JavaScript frameworks are powerful,
-I wanted to build a comprehensive system from scratch
-without abstracting the logic behind tools like React or Laravel.
-FoodFusion is a return to core web fundamentals.
+I wanted to build a full web application from scratch without React or Laravel.
+FoodFusion goes back to core web fundamentals.
 
-## The Architecture: Pure Server-Side Rendering
-FoodFusion is built entirely on a pure PHP architecture.
-It handles routing, business logic, session-based authentication,
-and dynamic HTML generation directly on the server, paired with lightweight AJAX endpoints for interactive comments and ratings.
-The data layer is powered by a relational MySQL database,
-ensuring strict data integrity for recipes, users, and reviews.
+## Pure server-side rendering
+
+FoodFusion runs on pure PHP.
+The server handles routing, business logic, session authentication, and HTML rendering, paired with lightweight AJAX endpoints for comments and ratings.
+A relational MySQL database stores recipes, users, and reviews with strict foreign-key integrity.
 
 <ArchitectureDiagram 
   client="Browser" 
@@ -27,11 +24,10 @@ ensuring strict data integrity for recipes, users, and reviews.
   database="MySQL" 
 />
 
-## The Crucible: Security & Data Flow
-When you don't use a framework, you are entirely responsible for your own security.
-The biggest technical challenge was engineering a secure authentication and data pipeline. 
+## Security and session handling
 
-I had to manually implement session lockouts after repeated failed logins, bcrypt password hashing, and parameterized database queries.
+Without a framework, you own every security control yourself.
+I wrote session lockouts after repeated failed logins, bcrypt password hashing, and parameterized database queries by hand.
 
 <CodeBlock
   language="php"
@@ -52,12 +48,10 @@ if ($row = $result->fetch_assoc()) {
 }`}
 </CodeBlock>
 
-By strictly enforcing MySQLi prepared statements with `bind_param`,
-hashing credentials with `password_hash`,
-and locking repeated failed login attempts via server-side sessions,
-I ensured the application is robust and production-safe. 
+Every query uses MySQLi prepared statements with `bind_param`.
+Passwords use `password_hash`, and repeated failed logins lock the session on the server.
 
-## The Outcome
-FoodFusion is a fast, lightweight, and highly secure web application.
-Building this solidified my fundamental understanding of the HTTP request lifecycle,
-server-side data flow, and raw relational database management.
+## Result
+
+FoodFusion is fast, lightweight, and safe in production.
+Building it from scratch sharpened my grasp of the HTTP request lifecycle, server-side sessions, and raw SQL.

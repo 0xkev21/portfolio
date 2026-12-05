@@ -316,7 +316,7 @@ export default function OfflineSyncPlayground() {
       {/* Side-by-side Local vs Cloud inspector */}
       <div className="grid gap-4 md:grid-cols-2">
         {/* Local AsyncStorage */}
-        <div className="overflow-hidden rounded-lg border border-(--color-border)">
+        <div className="min-w-0 overflow-hidden rounded-lg border border-(--color-border)">
           <div className="flex items-center justify-between border-b border-(--color-border) bg-(--foreground)/[0.025] px-3 py-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-semibold text-(--foreground)">
               <Database size={13} className="text-(--color-primary)" />
@@ -370,7 +370,7 @@ export default function OfflineSyncPlayground() {
         </div>
 
         {/* Supabase PostgreSQL */}
-        <div className="overflow-hidden rounded-lg border border-(--color-border)">
+        <div className="min-w-0 overflow-hidden rounded-lg border border-(--color-border)">
           <div className="flex items-center justify-between border-b border-(--color-border) bg-(--foreground)/[0.025] px-3 py-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-semibold text-(--foreground)">
               <Cloud size={13} className="text-(--color-primary)" />

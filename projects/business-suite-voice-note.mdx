@@ -11,23 +11,22 @@ isFeatured: true
 prior: 4
 ---
 
-Customer support workflows in Meta Business Suite are bottlenecked by text-only input.
-Meta Business Suite on their web version doesn't have a native voice message feature.
-To solve this, I engineered a browser extension that injects push-to-talk functionality directly into the DOM and encodes captured audio into MP3 with `lamejs`.
+The web version of Meta Business Suite only supports text input and has no native voice message feature.
+To fix this bottleneck for customer support teams, I built a browser extension.
+It injects push-to-talk controls directly into the DOM and encodes recorded audio to MP3 with `lamejs`.
 
 <AudioVisualizerDemo 
   message="Click Start Recording to test the MediaRecorder capture and simulated MP3 encoding pipeline, or switch to Live Microphone." 
 />
 
-## Navigating the Review Process
-Building the extension was only half the battle.
-Navigating the Chrome Web Store review process proved challenging, particularly when dealing with strict `manifest.json` permissions.
-An early submission requested broad `"scripting"` and `"activeTab"` permissions alongside an empty `"background"` block that triggered review scrutiny.
+## Chrome Web Store review
+
+Early store review flagged the extension because `manifest.json` requested `"scripting"` and `"activeTab"` permissions alongside an empty `"background"` block.
 
 <BeforeAfterCode 
   beforeTitle="Initial Manifest (v1.0)" 
   afterTitle="Approved Manifest (v1.3.1)"
 />
 
-By removing the unused `"permissions"` and `"background"` keys, bundling `lame.min.js` locally, and scoping the content script strictly to `https://business.facebook.com/*`,
-I resolved the policy hurdles and added Firefox compatibility. Today, the extension is actively speeding up workflows for over 500 users.
+I removed the unused `"permissions"` and `"background"` keys, bundled `lame.min.js` locally, and locked the content script to `https://business.facebook.com/*`.
+That cleared the review and added Firefox support. Today, over 500 users rely on the extension.

@@ -280,7 +280,7 @@ export default function ApiRequestVisualizer({
                 setSelectedEndpoint(ep.id);
                 setActiveStage(4);
               }}
-              className={`${jetBrainsMono.className} inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary) ${
+              className={`${jetBrainsMono.className} inline-flex max-w-full items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs break-all transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary) ${
                 active
                   ? 'border-(--color-primary) bg-(--color-primary-subtle) text-(--foreground)'
                   : 'border-(--color-border) bg-(--background) text-(--foreground)/75 hover:border-(--color-primary)/50'
@@ -298,12 +298,12 @@ export default function ApiRequestVisualizer({
       {/* Request parameters */}
       {selectedEndpoint === 'property-details' && (
         <div className="mb-4 grid gap-3 rounded-lg border border-(--color-border) bg-(--foreground)/[0.02] p-3 sm:grid-cols-2">
-          <div>
+          <div className="min-w-0">
             <p className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-(--foreground)/80">
               <Shield size={13} className="text-(--color-primary)" />
               Caller Authorization (JWT)
             </p>
-            <div className="inline-flex rounded-lg border border-(--color-border) bg-(--background) p-0.5">
+            <div className="inline-flex max-w-full flex-wrap rounded-lg border border-(--color-border) bg-(--background) p-0.5">
               {(
                 [
                   { id: 'guest', label: 'Guest' },
@@ -339,12 +339,12 @@ export default function ApiRequestVisualizer({
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <p className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-(--foreground)/80">
               <Lock size={13} className="text-(--color-primary)" />
               Property Row Status
             </p>
-            <div className="inline-flex rounded-lg border border-(--color-border) bg-(--background) p-0.5">
+            <div className="inline-flex max-w-full flex-wrap rounded-lg border border-(--color-border) bg-(--background) p-0.5">
               {(['Available', 'Pending'] as const).map((status) => {
                 const active = listingStatus === status;
                 return (
@@ -381,7 +381,7 @@ export default function ApiRequestVisualizer({
           <span className="text-xs font-medium text-(--foreground)/80">
             JSON Request Body Validation
           </span>
-          <div className="inline-flex rounded-lg border border-(--color-border) bg-(--background) p-0.5">
+          <div className="inline-flex max-w-full flex-wrap rounded-lg border border-(--color-border) bg-(--background) p-0.5">
             {[
               { id: true, label: 'Valid Inquiry' },
               { id: false, label: 'Missing Email' },
@@ -471,7 +471,7 @@ export default function ApiRequestVisualizer({
         </div>
 
         <pre
-          className={`${jetBrainsMono.className} max-h-72 overflow-auto p-3 text-xs leading-relaxed text-(--foreground)`}
+          className={`${jetBrainsMono.className} max-h-72 w-full max-w-full overflow-auto p-3 text-xs leading-relaxed text-(--foreground)`}
         >
           {formattedJson}
         </pre>

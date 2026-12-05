@@ -361,7 +361,7 @@ export default function DatabaseSchemaViewer({
             {relations.pairs.map((rel) => (
               <span
                 key={rel}
-                className={`${jetBrainsMono.className} rounded border border-(--color-primary)/35 bg-(--color-primary-subtle) px-2 py-0.5 text-[11px] text-(--foreground)`}
+                className={`${jetBrainsMono.className} max-w-full break-all rounded border border-(--color-primary)/35 bg-(--color-primary-subtle) px-2 py-0.5 text-[11px] text-(--foreground)`}
               >
                 {rel}
               </span>
@@ -386,7 +386,7 @@ export default function DatabaseSchemaViewer({
               disabled={!interactive}
               onClick={() => interactive && setSelectedName(table.name)}
               aria-pressed={isSelected}
-              className={`flex flex-col overflow-hidden rounded-lg border text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary) ${
+              className={`min-w-0 flex flex-col overflow-hidden rounded-lg border text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary) ${
                 isSelected
                   ? 'border-(--color-primary) bg-(--color-primary-subtle)'
                   : isLinked
@@ -468,7 +468,7 @@ export default function DatabaseSchemaViewer({
           </span>
         </div>
         <pre
-          className={`${jetBrainsMono.className} overflow-x-auto p-3 text-xs leading-relaxed text-(--foreground)`}
+          className={`${jetBrainsMono.className} w-full max-w-full overflow-x-auto p-3 text-xs leading-relaxed text-(--foreground)`}
         >
           {selectedTable.joinSql}
         </pre>

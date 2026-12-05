@@ -9,20 +9,24 @@ isFeatured: true
 prior: 1
 ---
 
-Managing classroom funds, event donations, and disciplinary fines usually devolves into scattered paper notebooks and buried chat messages.
-I built **Class Ledger** specifically for university class representatives and student treasurers who need instant offline recording on campus paired with optional cloud sync across devices.
+University class representatives and student treasurers often track classroom funds, event donations, and disciplinary fines across paper notebooks and chat threads.
+I built **Class Ledger** so treasurers can record payments offline on campus and sync them across devices when needed.
 
-## Offline-First Storage & Queue Reconciliation
-Every fine, fee collection, and roster edit commits immediately to local `AsyncStorage` so the UI never blocks on cellular connectivity.
-When the device goes offline, `src/storage/sync.ts` tracks `hasPendingPush` along with an explicit `pendingDeletes` tombstone list in `@ec_treasury_sync_queue_v1`, then replays upserts and deletes into a Row-Level-Security-isolated Supabase PostgreSQL schema once connectivity returns.
+## Offline storage and sync queue
+
+Every fine, fee collection, and roster edit saves immediately to local `AsyncStorage`, so the UI never blocks on cellular connectivity.
+While the device is offline, `src/storage/sync.ts` tracks `hasPendingPush` and a `pendingDeletes` tombstone list in `@ec_treasury_sync_queue_v1`.
+Once connectivity returns, the app replays those upserts and deletes into a Supabase PostgreSQL schema isolated with Row Level Security.
 
 <OfflineSyncPlayground />
 
-## One Codebase Across Mobile, Desktop & Web
-Rather than maintaining separate apps, Class Ledger compiles one React 19 + TypeScript + NativeWind codebase across Expo SDK 58 (Android APK & AAB), Tauri v2 (Linux `.deb` & `.AppImage`), and a static Metro web export via GitHub Actions.
-It also ships bilingual English and Myanmar (Burmese) localization, KBZPay/WavePay broadcast templates, and formula-injection-sanitized CSV/JSON exports.
+## Mobile, desktop, and web builds
+
+One React 19, TypeScript, and NativeWind codebase compiles for three targets through GitHub Actions: Expo SDK 58 (Android APK and AAB), Tauri v2 (Linux `.deb` and `.AppImage`), and a static Metro web export.
+The app also includes English and Myanmar localization, KBZPay and WavePay broadcast templates, and CSV and JSON exports sanitized against formula injection.
 
 <CrossPlatformBuildMatrix />
 
-## The Outcome
-Class Ledger turns messy classroom bookkeeping into a reliable, multi-platform workflow with zero cloud lock-in and clean auditability for student treasurers.
+## Result
+
+Class Ledger replaces scattered notes with one offline-ready workflow that runs on mobile, desktop, and web without cloud lock-in.

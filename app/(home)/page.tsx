@@ -54,7 +54,7 @@ const HomePage = async () => {
             <Section
               sectionNumber="05"
               title="Request the Resume"
-              description="Drop your details and the full resume is delivered automatically — no back and forth."
+              description="Enter your details and the site emails my full resume automatically."
             >
               <ResumeSection />
             </Section>

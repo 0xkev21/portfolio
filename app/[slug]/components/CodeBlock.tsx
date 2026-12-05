@@ -161,7 +161,7 @@ export default function CodeBlock({
       controls={controls}
     >
       <div
-        className={`${jetBrainsMono.className} overflow-x-auto rounded-lg border border-(--color-border) bg-(--foreground)/[0.02] text-xs leading-6`}
+        className={`${jetBrainsMono.className} w-full max-w-full overflow-x-auto rounded-lg border border-(--color-border) bg-(--foreground)/[0.02] text-xs leading-6`}
       >
         <table className="w-full border-collapse">
           <tbody>
@@ -194,7 +194,7 @@ export default function CodeBlock({
             <div
               role="tablist"
               aria-label="SQL query strategy"
-              className="inline-flex rounded-lg border border-(--color-border) bg-(--background) p-0.5"
+              className="inline-flex max-w-full flex-wrap rounded-lg border border-(--color-border) bg-(--background) p-0.5"
             >
               {(
                 [
@@ -262,7 +262,7 @@ export default function CodeBlock({
 
           {/* Evaluated SQL display */}
           <div
-            className={`${jetBrainsMono.className} rounded-lg border p-3 text-xs leading-relaxed ${
+            className={`${jetBrainsMono.className} break-words rounded-lg border p-3 text-xs leading-relaxed ${
               sqlMode === 'vulnerable' && looksLikeInjection
                 ? 'border-(--color-error)/60 bg-(--color-error)/10'
                 : 'border-(--color-success)/50 bg-(--color-success)/10'

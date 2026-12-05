@@ -69,7 +69,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${IBMPlexSans.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${IBMPlexSans.variable} h-full antialiased overflow-x-clip`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -88,7 +88,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-full flex flex-col overflow-x-clip">
         <MotionConfig reducedMotion="user">
           <Header />
-          <div className="mt-12">{children}</div>
+          <div className="mt-12 min-w-0 w-full overflow-x-clip">{children}</div>
           <Analytics />
           <Footer />
         </MotionConfig>

@@ -129,7 +129,7 @@ export default function InteractiveColorPalette({
     >
       {/* Swatch pickers */}
       <div className="grid gap-4 md:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <p className="mb-2 text-xs font-semibold text-(--foreground)">
             Surface (Background)
           </p>
@@ -181,7 +181,7 @@ export default function InteractiveColorPalette({
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="mb-2 text-xs font-semibold text-(--foreground)">
             Typography (Foreground)
           </p>
@@ -228,7 +228,7 @@ export default function InteractiveColorPalette({
 
       {/* Live WCAG contrast meter + mini UI preview */}
       <div className="mt-4 grid gap-4 border-t border-(--color-border) pt-4 md:grid-cols-2">
-        <div className="flex flex-col justify-between gap-3 rounded-lg border border-(--color-border) bg-(--foreground)/[0.02] p-3.5">
+        <div className="min-w-0 flex flex-col justify-between gap-3 rounded-lg border border-(--color-border) bg-(--foreground)/[0.02] p-3.5">
           <div className="flex items-baseline justify-between">
             <span className="text-xs font-medium text-(--foreground)/80">
               WCAG 2.1 Contrast Ratio
@@ -270,7 +270,7 @@ export default function InteractiveColorPalette({
 
         {/* Live Laurel's Tarot Reading Funnel Preview */}
         <div
-          className="flex flex-col justify-between gap-3 rounded-lg border border-(--color-border) p-4 transition-colors"
+          className="min-w-0 flex flex-col justify-between gap-3 rounded-lg border border-(--color-border) p-4 transition-colors"
           style={{ backgroundColor: bgHex, color: fgHex }}
         >
           <div>

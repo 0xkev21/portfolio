@@ -78,6 +78,7 @@ const tailwindProses = `text-(--foreground)/90
   prose-code:text-(--color-primary)
   prose-code:bg-(--color-primary)/10
   prose-code:px-1 prose-code:py-0.5 prose-code:rounded-md
+  prose-code:break-words
   prose-code:before:hidden prose-code:after:hidden
   prose-blockquote:text-(--foreground)/80
   prose-blockquote:border-l-(--color-primary)
@@ -104,7 +105,7 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
 
   return (
     <MaxWidthWrapper>
-      <article className="max-w-3xl text-pretty m-auto grid gap-6 py-[clamp(4rem,10vw,6rem)]">
+      <article className="w-full max-w-3xl min-w-0 text-pretty m-auto flex flex-col gap-6 py-[clamp(4rem,10vw,6rem)]">
         <Link
           href="/projects"
           className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-(--foreground)/75 transition-colors hover:text-(--color-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)"
@@ -112,7 +113,7 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
           <ArrowLeft size={14} />
           <span>All Projects</span>
         </Link>
-        <header className="grid gap-4">
+        <header className="flex flex-col gap-4 min-w-0">
           <h1 className="text-3xl md:text-5xl font-bold mb-2">
             {frontmatter.title}
           </h1>
@@ -143,11 +144,11 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
           </div>
         </header>
         <div
-          className={`${tailwindProses} max-w-none prose text-md text-(--foreground)`}
+          className={`${tailwindProses} w-full min-w-0 max-w-none prose text-md text-(--foreground)`}
         >
           <MDXRemote source={content} components={mdxComponents} />
         </div>
-        <div className="flex gap-2 items-stretch">
+        <div className="flex flex-col sm:flex-row gap-2 items-stretch">
           {frontmatter.github && (
             <Button
               type="secondary"

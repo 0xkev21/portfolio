@@ -32,9 +32,9 @@ export default async function ProjectsPage() {
             All Projects
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-(--foreground)/80 md:text-base">
-            Every shipped build across web, mobile, desktop, browser extensions,
-            and interactive graphics — complete with interactive architecture
-            breakdowns.
+            Shipped work across web, mobile, desktop, browser extensions, and
+            interactive graphics. Each project includes interactive architecture
+            demos.
           </p>
         </div>
 

@@ -114,11 +114,11 @@ const Hero = () => {
             </span>
           </h1>
           <p className="text-pretty text-base md:text-[1.0625rem] leading-relaxed">
-            Currently in the final year of BSc in Computer Science. I pair solid
-            CS fundamentals with AI-accelerated workflows to ship fast, reliable
-            products across web, mobile, and desktop — from React and Next.js to
-            SQL backends. <br />I pivoted from passing 2nd-year MBBS (Medical
-            School) to Information Technology full-time.
+            I&apos;m a final-year BSc Computer Science student. I combine CS
+            fundamentals with AI-assisted workflows to build fast, reliable apps
+            for web, mobile, and desktop using React, Next.js, and SQL. <br />
+            Before moving into IT full-time, I completed two years of medical
+            school (MBBS).
           </p>
           <div className="grid grid-cols-2 gap-4">
             <Button isLinkBtn href="#projects" type="primary">
@@ -181,8 +181,8 @@ const Hero = () => {
                 </button>
                 <h3 className="font-bold">You found smth !</h3>
                 <p className="text-sm">
-                  I started my journey building static pages with raw HTML, CSS,
-                  and vanilla JavaScript, you can actually{' '}
+                  I started out building static pages with raw HTML, CSS, and
+                  vanilla JavaScript. You can actually{' '}
                   <Link
                     href="https://my-demo-portfolio-woad.vercel.app"
                     target="_blank"

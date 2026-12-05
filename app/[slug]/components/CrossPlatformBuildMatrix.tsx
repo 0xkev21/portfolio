@@ -89,7 +89,7 @@ export default function CrossPlatformBuildMatrix() {
     <div
       role="tablist"
       aria-label="Target build platform"
-      className="inline-flex rounded-lg border border-(--color-border) bg-(--background) p-0.5"
+      className="inline-flex max-w-full flex-wrap rounded-lg border border-(--color-border) bg-(--background) p-0.5"
     >
       {PLATFORMS.map((p) => {
         const isSelected = p.id === platformId;
@@ -212,7 +212,7 @@ export default function CrossPlatformBuildMatrix() {
               >
                 <div className="min-w-0">
                   <code
-                    className={`${jetBrainsMono.className} font-medium text-(--foreground)`}
+                    className={`${jetBrainsMono.className} break-all font-medium text-(--foreground)`}
                   >
                     {result.output}
                   </code>

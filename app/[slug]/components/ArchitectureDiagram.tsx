@@ -350,7 +350,7 @@ export default function ArchitectureDiagram({
             return (
               <div
                 key={node.label}
-                className={`relative z-10 flex flex-col items-center gap-1 rounded-lg border px-2 py-3 text-center transition-colors ${
+                className={`relative z-10 min-w-0 flex flex-col items-center gap-1 rounded-lg border px-2 py-3 text-center transition-colors ${
                   active
                     ? 'border-(--color-primary) bg-(--color-primary-subtle)'
                     : 'border-(--color-border) bg-(--background)'
@@ -410,7 +410,7 @@ export default function ArchitectureDiagram({
           </span>
         </div>
         <pre
-          className={`${jetBrainsMono.className} overflow-x-auto p-3 text-xs leading-relaxed text-(--foreground)`}
+          className={`${jetBrainsMono.className} w-full max-w-full overflow-x-auto p-3 text-xs leading-relaxed text-(--foreground)`}
         >
           {currentStep.payload}
         </pre>

@@ -219,11 +219,11 @@ export default function BeforeAfterCode({
   };
 
   const controls = (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex max-w-full flex-wrap items-center gap-2">
       <div
         role="tablist"
         aria-label="Manifest comparison view"
-        className="inline-flex rounded-lg border border-(--color-border) bg-(--background) p-0.5"
+        className="inline-flex max-w-full flex-wrap rounded-lg border border-(--color-border) bg-(--background) p-0.5"
       >
         {(
           [
@@ -343,7 +343,7 @@ export default function BeforeAfterCode({
 
       {/* Code / Diff Table */}
       <div
-        className={`${jetBrainsMono.className} overflow-x-auto rounded-lg border border-(--color-border) bg-(--foreground)/[0.02] text-xs leading-6`}
+        className={`${jetBrainsMono.className} w-full max-w-full overflow-x-auto rounded-lg border border-(--color-border) bg-(--foreground)/[0.02] text-xs leading-6`}
       >
         {view === 'diff' ? (
           <table className="w-full border-collapse">

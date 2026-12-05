@@ -22,7 +22,7 @@ function Header() {
     <div
       id="main-nav-header"
       ref={headerRef}
-      className={`${JetBrainsMono.className} z-1 border-b border-(--color-border) py-2 text-sm fixed w-full bg-(--background)`}
+      className={`${JetBrainsMono.className} z-1 border-b border-(--color-border) py-2 text-sm fixed top-0 inset-x-0 w-full bg-(--background)`}
     >
       <MaxWidthWrapper>
         <div className="flex flex-row justify-between items-center gap-4">

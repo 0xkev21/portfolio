@@ -1,6 +1,6 @@
 ---
 title: "EstateHub"
-description: "Architecting a highly scalable property marketplace with a normalized 18-table MySQL database."
+description: "A property marketplace backed by a normalized 18-table MySQL database."
 tech: ["React", "PHP", "MySQL"]
 github: "https://github.com/0xkev21/estatehub-frontend"
 live: "https://estatehub.whf.bz"
@@ -9,20 +9,21 @@ isFeatured: true
 prior: 3
 ---
 
-When building EstateHub as a capstone project,
-I wanted to step away from basic CRUD applications and build a system that mirrored enterprise-level relational complexity.
+For my EstateHub capstone project, I moved past basic CRUD apps and built a property marketplace with full relational complexity.
 
-## The Architecture: Mapping 18 Tables
-The backbone of the application is a deeply normalized MySQL database.
-Handling member authentication, role-based access, multi-tier Myanmar location lookups, property listings, and membership payments required strict adherence to normalization principles to prevent data anomalies.
+## Mapping 18 MySQL tables
+
+The database uses 18 normalized MySQL tables.
+It stores member accounts, role-based access, multi-tier Myanmar locations, property listings, and membership payments without duplicate data.
 
 <DatabaseSchemaViewer 
   tables={['property', 'propertylocation', 'member', 'memberpayment']} 
   interactive={true} 
 />
 
-## Building the REST Pipeline
-The React frontend communicates with the PHP backend through a custom RESTful API secured with HS256 JWT tokens and prepared MySQLi statements.
+## The PHP REST API
+
+The React frontend talks to a custom PHP REST API secured with HS256 JWT tokens and prepared MySQLi statements.
 
 <ApiRequestVisualizer 
   endpoint="/get-property-details.php?id=42" 
@@ -30,6 +31,4 @@ The React frontend communicates with the PHP backend through a custom RESTful AP
   responseType="JSON" 
 />
 
-By designing the schema and query indexes carefully,
-complex queries joining six lookup and location tables resolve in milliseconds,
-ensuring the UI remains highly responsive regardless of how deep the property relations go.
+Indexed foreign keys let queries across six lookup and location tables resolve in milliseconds, so property views stay fast as the listing data grows.
