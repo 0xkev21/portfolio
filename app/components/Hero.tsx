@@ -18,10 +18,8 @@ import {
   viewport,
   whileInView,
 } from '@/lib/animation-settings';
-import { JetBrains_Mono } from 'next/font/google';
+import { jetBrainsMono } from '@/lib/fonts';
 import Link from 'next/link';
-
-const JetBrainsMono = JetBrains_Mono({ subsets: ['latin'] });
 
 const Hero = () => {
   const [topCard, setTopCard] = useState<'photo' | 'note'>('photo');
@@ -97,7 +95,7 @@ const Hero = () => {
     <div>
       <section
         id="about"
-        className="flex flex-col md:flex-row py-[clamp(4rem,8vw,5rem)] min-h-[90vh] gap-8 md:items-center"
+        className="flex flex-col md:flex-row scroll-mt-16 py-[clamp(4rem,8vw,5rem)] md:min-h-[88vh] gap-8 md:items-center md:justify-between"
       >
         <motion.div
           initial={initial}
@@ -120,7 +118,7 @@ const Hero = () => {
             Before moving into IT full-time, I completed two years of medical
             school (MBBS).
           </p>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full sm:w-auto">
             <Button isLinkBtn href="#projects" type="primary">
               <Briefcase size={16} />
               View Projects
@@ -167,7 +165,16 @@ const Hero = () => {
               className="h-full w-full rounded-2xl border-4 border-dotted border-(--color-primary) bg-(--background) overflow-hidden"
             >
               <div
-                className={`${JetBrainsMono.className} relative h-full w-full bg-(--color-primary-subtle) p-6 flex flex-col items-center justify-center gap-2`}
+                style={{
+                  backgroundImage: `
+                    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px),
+                    radial-gradient(circle 240px at 15% 100%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 72%),
+                    radial-gradient(circle 240px at 95% 15%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 72%)
+                  `,
+                  backgroundSize: '28px 28px, 28px 28px, 100% 100%, 100% 100%',
+                }}
+                className={`${jetBrainsMono.className} relative h-full w-full bg-(--background) p-6 flex flex-col items-center justify-center gap-2`}
               >
                 <button
                   type="button"
@@ -186,6 +193,7 @@ const Hero = () => {
                   <Link
                     href="https://my-demo-portfolio-woad.vercel.app"
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="text-(--color-primary) font-bold underline underline-offset-2"
                   >
                     view my very first portfolio here
@@ -230,8 +238,9 @@ const Hero = () => {
             >
               <Image
                 className="bg-(--foreground) pointer-events-none object-cover object-bottom saturate-85 contrast-100"
-                alt="profile-picture"
+                alt="Portrait of Kev"
                 fill
+                preload
                 src="/profile.jpeg"
                 sizes="(max-width: 768px) 100vw, 384px"
               />

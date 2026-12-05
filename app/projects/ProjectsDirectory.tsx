@@ -103,7 +103,7 @@ export default function ProjectsDirectory({
               <div className="flex flex-1 flex-col justify-between gap-4 p-5">
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-xl font-semibold tracking-tight text-(--foreground)">
+                    <h2 className="text-xl font-semibold tracking-tight text-(--heading)">
                       {frontmatter.title}
                     </h2>
                     <div className="flex flex-wrap items-center gap-1.5">

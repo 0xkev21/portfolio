@@ -1,8 +1,11 @@
 import matter from 'gray-matter';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
 import { FEATURED_PROJECT_SLUGS } from './data';
 import { getChromeWebStoreUserLabel } from './live-stats';
+
+const SLUG_PATTERN = /^[a-z0-9-]+$/;
 
 export interface ProjectFrontmatter {
   title: string;
@@ -102,13 +105,40 @@ export const getFeaturedProjectList = async (
 
 export const getProject = async (
   slug: string,
-): Promise<{ frontmatter: ProjectFrontmatter; content: string }> => {
+): Promise<{
+  frontmatter: ProjectFrontmatter;
+  content: string;
+  imageWidth: number;
+  imageHeight: number;
+}> => {
+  if (!SLUG_PATTERN.test(slug)) {
+    throw new Error(`Invalid project slug: ${slug}`);
+  }
+
   const rawContent = await readFile(`/projects/${slug}.mdx`);
   const { data, content } = matter(rawContent);
   const frontmatter = await resolveLiveFrontmatter(data as ProjectFrontmatter);
+
+  let imageWidth = 1200;
+  let imageHeight = 675;
+  try {
+    const relativePath = frontmatter.imagePath.replace(/^\/+/, '');
+    const metadata = await sharp(
+      path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', relativePath),
+    ).metadata();
+    if (metadata.width && metadata.height) {
+      imageWidth = metadata.width;
+      imageHeight = metadata.height;
+    }
+  } catch {
+    // Fallback to 16:9 default dimensions
+  }
+
   return {
     frontmatter,
     content,
+    imageWidth,
+    imageHeight,
   };
 };
 

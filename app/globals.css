@@ -5,6 +5,7 @@
   /* LIGHT MODE */
   --background: #fafafa;
   --foreground: #505050;
+  --heading: #111111;
 
   --color-primary: var(--color-blue-500);
   --color-primary-subtle: var(--color-blue-100);
@@ -19,6 +20,7 @@
   /* DARK MODE */
   --background: #171717;
   --foreground: #d4d4d4;
+  --heading: #f5f5f5;
 
   --color-primary: var(--color-blue-400);
   --color-blue-950: oklch(19.409% 0.09445 262.641 / 0.3);
@@ -39,4 +41,28 @@ body {
     background-color 0.3s ease,
     color 0.3s ease,
     border-color 0.3s ease;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--heading);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.prose {
+  --tw-prose-headings: var(--heading);
+  --tw-prose-bold: var(--heading);
 }

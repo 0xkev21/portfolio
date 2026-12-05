@@ -2,7 +2,7 @@ import { MDXRemote } from 'next-mdx-remote-client/rsc';
 import { getProject, getProjectList } from '@/lib/file-helpers';
 import { notFound } from 'next/navigation';
 import MaxWidthWrapper from '../components/MaxWidthWrapper';
-import { JetBrains_Mono } from 'next/font/google';
+import { jetBrainsMono } from '@/lib/fonts';
 import { ArrowLeft, ArrowUp, GitHub } from 'react-feather';
 import Link from 'next/link';
 import Button from '../components/Button';
@@ -20,9 +20,9 @@ export async function generateStaticParams() {
 }
 
 type Props = {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 };
 
 export async function generateMetadata(
@@ -60,13 +60,12 @@ export async function generateMetadata(
 
 const tailwindProses = `text-(--foreground)/90 
   prose-p:text-(--foreground)/90
-  md:prose-p:text-justify
   prose-li:text-(--foreground)/90
   
-  prose-headings:text-(--foreground)
+  prose-headings:text-(--heading)
   prose-headings:font-bold 
   prose-headings:tracking-tight
-  prose-strong:text-(--foreground)
+  prose-strong:text-(--heading)
   
   /* 3. Links */
   prose-a:text-(--color-primary)
@@ -87,11 +86,7 @@ const tailwindProses = `text-(--foreground)/90
   prose-hr:border-(--color-border)
   prose-img:rounded-2xl`;
 
-const JetBrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-});
-
-const ProjectPage = async ({ params }: { params: { slug: string } }) => {
+const ProjectPage = async ({ params }: Props) => {
   const { slug } = await params;
 
   let project: Awaited<ReturnType<typeof getProject>>;
@@ -101,7 +96,7 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
     notFound();
   }
 
-  const { frontmatter, content } = project;
+  const { frontmatter, content, imageWidth, imageHeight } = project;
 
   return (
     <MaxWidthWrapper>
@@ -119,7 +114,7 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
           </h1>
           <p className="font-light">{frontmatter.description}</p>
           <ul
-            className={`${JetBrainsMono.className} text-xs flex flex-wrap gap-2 items-center`}
+            className={`${jetBrainsMono.className} text-xs flex flex-wrap gap-2 items-center`}
           >
             {frontmatter.tech.map((tech: string, index: number) => {
               return (
@@ -132,14 +127,43 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
               );
             })}
           </ul>
+          {(frontmatter.live || frontmatter.github) && (
+            <div className="flex flex-wrap gap-2">
+              {frontmatter.live && (
+                <Button
+                  isLinkBtn
+                  type="primary"
+                  href={frontmatter.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ArrowUp size={14} className="rotate-45" />
+                  View Live
+                </Button>
+              )}
+              {frontmatter.github && (
+                <Button
+                  isLinkBtn
+                  type="secondary"
+                  href={frontmatter.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GitHub size={14} />
+                  Source
+                </Button>
+              )}
+            </div>
+          )}
           <div className="w-full">
             <Image
               src={frontmatter.imagePath}
               alt={frontmatter.title}
-              width={0}
-              height={0}
-              sizes="100vw"
-              className="w-full h-auto"
+              width={imageWidth}
+              height={imageHeight}
+              sizes="(max-width: 768px) 100vw, 768px"
+              preload
+              className="w-full h-auto rounded-xl"
             />
           </div>
         </header>
@@ -156,6 +180,7 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
               isLinkBtn
               className="w-full"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <GitHub size={14} />
               Source
@@ -169,6 +194,7 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
               href={frontmatter.live}
               className="w-full"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <ArrowUp size={14} className="rotate-45" />
               View Live

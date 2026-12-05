@@ -2,7 +2,7 @@
 import { continuousLearning, ContinuousLearningCert } from '@/lib/data';
 import StoryButton from './StoryButton';
 import ScrollHint from './ScrollHint';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import CertModal from './CertModal';
 import {
   initial,
@@ -12,22 +12,50 @@ import {
 } from '@/lib/animation-settings';
 import { motion } from 'motion/react';
 
+const SEEN_CERTS_EVENT = 'seen-certs-change';
+
+function subscribeSeenCerts(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener(SEEN_CERTS_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(SEEN_CERTS_EVENT, callback);
+  };
+}
+
+function getSeenCertsSnapshot(): string {
+  try {
+    return localStorage.getItem('seen_certs') ?? '[]';
+  } catch {
+    return '[]';
+  }
+}
+
+function getSeenCertsServerSnapshot(): string {
+  return '[]';
+}
+
 const CertStories = () => {
   const [selectedCert, setSelectedCert] =
     useState<ContinuousLearningCert | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [seenStories, setSeenStories] = useState<string[]>([]);
 
-  useEffect(() => {
-    const stored = localStorage.getItem('seen_certs');
-    if (stored) {
-      try {
-        setSeenStories(JSON.parse(stored));
-      } catch (error) {
-        console.error('Failed to parse seen certs', error);
-      }
+  const rawSeenStories = useSyncExternalStore(
+    subscribeSeenCerts,
+    getSeenCertsSnapshot,
+    getSeenCertsServerSnapshot,
+  );
+
+  const seenStories = useMemo<string[]>(() => {
+    try {
+      const parsed: unknown = JSON.parse(rawSeenStories);
+      return Array.isArray(parsed)
+        ? parsed.filter((id): id is string => typeof id === 'string')
+        : [];
+    } catch {
+      return [];
     }
-  }, []);
+  }, [rawSeenStories]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -50,13 +78,17 @@ const CertStories = () => {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const handleOpenModal = async (cert: ContinuousLearningCert) => {
+  const handleOpenModal = (cert: ContinuousLearningCert) => {
     setSelectedCert(cert);
     window.history.pushState({ modalOpen: true }, '');
     if (!seenStories.includes(cert.id)) {
       const newSeen = [...seenStories, cert.id];
-      setSeenStories(newSeen);
-      localStorage.setItem('seen_certs', JSON.stringify(newSeen));
+      try {
+        localStorage.setItem('seen_certs', JSON.stringify(newSeen));
+        window.dispatchEvent(new Event(SEEN_CERTS_EVENT));
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
     }
   };
 

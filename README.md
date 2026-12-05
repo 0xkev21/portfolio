@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hellokev.me — Developer Portfolio
 
-## Getting Started
+Personal portfolio for Kev (Kaung Sat Oo), a Full-Stack Developer building across web, mobile, desktop, and browser extensions.
 
-First, run the development server:
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, React 19, React Compiler)
+- **Styling & Animation:** Tailwind CSS v4, `@tailwindcss/typography`, Motion, Ark UI
+- **Content:** MDX case studies via `next-mdx-remote-client` and `gray-matter`
+- **Backend & Infrastructure:** Upstash Redis + Ratelimit, Cloudflare Turnstile, Resend + `@react-email/render`, Vercel Blob, Vercel Analytics
+
+## Features
+
+- **Featured Bento Grid & Full Project Directory (`/projects`):** Filterable project catalog with live Chrome Web Store user counts cached via Next.js ISR.
+- **Interactive MDX Case Studies (`/[slug]`):** Project writeups paired with custom interactive components (architecture diagrams, database schema viewers, audio visualizer, offline sync playground, Three.js particle lab, and more).
+- **Continuous Learning Stories:** Story-style certification viewer with persisted seen state and Redis-backed reaction counters.
+- **Automated Resume Delivery:** Turnstile-protected form with per-IP and per-email Upstash rate limiting that fetches the PDF from private Vercel Blob storage and emails it via Resend.
+
+## Local Development
+
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Configure these in `.env.local` for full functionality (resume delivery and certificate reactions):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `RESEND_API_KEY` — Resend API key for sending resume emails
+- `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` — Upstash Redis credentials for rate limiting and reactions
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile keys
+- `BLOB_READ_WRITE_TOKEN` & `RESUME_BLOB_PATHNAME` — Vercel Blob access for the private resume PDF
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Start local dev server
+- `npm run build` — Production build
+- `npm run lint` — Run ESLint
+- `npx tsc --noEmit` — TypeScript type check

@@ -1,20 +1,38 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'react-feather';
 
-export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
+function subscribeToTheme(callback: () => void) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    setMounted(true);
-    setIsDark(document.documentElement.classList.contains('dark'));
-  }, []);
+function getThemeSnapshot(): 'dark' | 'light' {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+function getServerThemeSnapshot(): null {
+  return null;
+}
+
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+
+  if (theme === null) return <div className="h-[41.6px] w-10" />;
+
+  const isDark = theme === 'dark';
 
   const toggleTheme = () => {
     const nextTheme = !isDark;
-    setIsDark(nextTheme);
 
     if (nextTheme) {
       document.documentElement.classList.add('dark');
@@ -25,10 +43,10 @@ export default function ThemeToggle() {
     }
   };
 
-  if (!mounted) return <div className="h-[41.6px] w-10" />;
-
   return (
     <button
+      type="button"
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={toggleTheme}
       className="border-(--color-border) border p-2 rounded-lg"
     >

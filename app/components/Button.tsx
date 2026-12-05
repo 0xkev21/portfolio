@@ -19,6 +19,9 @@ type Btn = {
 
 type ButtonProps = LinkBtn | Btn;
 
+const OMIT_LINK_KEYS = new Set(['isLinkBtn', 'type', 'className']);
+const OMIT_BTN_KEYS = new Set(['isLinkBtn', 'type', 'href', 'className']);
+
 const Button = (props: ButtonProps) => {
   const { type = 'primary', children, className = '' } = props;
 
@@ -30,25 +33,32 @@ const Button = (props: ButtonProps) => {
   }
 
   const innerContent = (
-    <div
+    <span
       className={`h-full w-full whitespace-nowrap text-xs md:text-sm font-semibold flex gap-2 items-center justify-center px-4 sm:px-6 py-3 rounded-lg transition-colors ${classNameBtn}`}
     >
       {children}
-    </div>
+    </span>
   );
 
   if (props.isLinkBtn) {
-    const { isLinkBtn, type, className, ...rest } = props;
+    const rest = Object.fromEntries(
+      Object.entries(props).filter(([key]) => !OMIT_LINK_KEYS.has(key)),
+    ) as Omit<LinkBtn, 'isLinkBtn' | 'type' | 'className'>;
+    const resolvedRel =
+      props.rel ??
+      (props.target === '_blank' ? 'noopener noreferrer' : undefined);
     return (
-      <Link className={`block ${className ?? ''}`} {...rest}>
+      <Link className={`block ${className}`} {...rest} rel={resolvedRel}>
         {innerContent}
       </Link>
     );
   }
 
-  const { isLinkBtn, type: _t, href, className: _c, ...rest } = props;
+  const rest = Object.fromEntries(
+    Object.entries(props).filter(([key]) => !OMIT_BTN_KEYS.has(key)),
+  ) as Omit<Btn, 'isLinkBtn' | 'type' | 'href' | 'className'>;
   return (
-    <button className={`block ${className ?? ''}`} {...rest}>
+    <button className={`block ${className}`} {...rest}>
       {innerContent}
     </button>
   );

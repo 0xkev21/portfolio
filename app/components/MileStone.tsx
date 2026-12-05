@@ -1,13 +1,8 @@
 'use client';
 import { Award, Bookmark, FileText, Layers, Thermometer } from 'react-feather';
 import { motion } from 'motion/react';
-import { JetBrains_Mono } from 'next/font/google';
+import { jetBrainsMono } from '@/lib/fonts';
 import type { Academic } from '@/lib/data';
-
-const JetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-});
 
 const IconMap: Record<string, React.ElementType> = {
   certificate: Bookmark,
@@ -22,7 +17,7 @@ const MileStone = ({ academic }: { academic: Academic }) => {
   const Icon = IconMap[type];
   return (
     <article className="flex flex-row gap-2 md:gap-4 items-start">
-      <div className="text-(--color-foreground) flex items-center justify-center">
+      <div className="text-(--foreground) flex items-center justify-center">
         <div className="relative rounded-full bg-(--background) border border-(--color-primary) p-2 md:p-3">
           <Icon size={16} className="stroke-(--color-primary)" />
           {isPresent && (
@@ -45,14 +40,14 @@ const MileStone = ({ academic }: { academic: Academic }) => {
           )}
         </div>
       </div>
-      <div className="flex flex-1 flex-col p-4 gap-3 hover:border-(--color-primary) transition-all duration-750 border border-(--color-border) rounded-2xl">
-        <div className={`${JetBrainsMono.className} flex flex-row gap-2`}>
+      <div className="flex flex-1 flex-col p-4 gap-3 hover:border-(--color-primary) transition-colors duration-300 border border-(--color-border) rounded-xl">
+        <div className={`${jetBrainsMono.className} flex flex-row gap-2`}>
           {isPresent ? (
             <>
               <span className="text-xs bg-(--color-border) px-2 py-1 rounded-full uppercase">
                 present
               </span>
-              <span className="text-xs bg-(--color-primary) px-2 py-1 text-(--background) p-2 rounded-full">
+              <span className="text-xs bg-(--color-primary) px-2 py-1 text-(--background) rounded-full">
                 ongoing
               </span>
             </>
@@ -62,7 +57,7 @@ const MileStone = ({ academic }: { academic: Academic }) => {
             </span>
           )}
         </div>
-        <h3 className={`${JetBrainsMono.className} text-lg font-extrabold`}>
+        <h3 className={`${jetBrainsMono.className} text-lg font-extrabold`}>
           {title}
         </h3>
         <p className="font-normal">{description}</p>

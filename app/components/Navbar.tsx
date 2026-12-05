@@ -5,12 +5,7 @@ import { X } from 'react-feather';
 import React from 'react';
 import { Dialog, Portal } from '@ark-ui/react';
 import { AnimatePresence, motion } from 'motion/react';
-import { JetBrains_Mono } from 'next/font/google';
-
-const JetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-});
+import { jetBrainsMono } from '@/lib/fonts';
 
 const navLinks = {
   About: '/#about',
@@ -21,6 +16,7 @@ const navLinks = {
   Resume: '/#resume',
 };
 
+const navLinkValues = Object.values(navLinks);
 const CTA = 'Resume';
 
 function Navbar({
@@ -30,11 +26,11 @@ function Navbar({
 }: {
   isOpen: boolean;
   handleClose: () => void;
-  headerRef: any;
+  headerRef: React.RefObject<HTMLElement | null>;
 }) {
   const id = React.useId();
 
-  const activeSection = useActiveSection(Object.values(navLinks));
+  const activeSection = useActiveSection(navLinkValues);
 
   React.useEffect(() => {
     window.addEventListener('resize', handleClose);
@@ -42,7 +38,7 @@ function Navbar({
     return () => {
       window.removeEventListener('resize', handleClose);
     };
-  }, []);
+  }, [handleClose]);
   return (
     <>
       <nav className="self-center md:block hidden">
@@ -94,16 +90,17 @@ function Navbar({
                   `,
                   backgroundSize: '48px 48px, 48px 48px, 100% 100%, 100% 100%',
                 }}
-                className="transition-colors duration-300 fixed w-full h-full left-0 top-0 flex items-center justify-center bg-(--background)"
+                className="z-50 transition-colors duration-300 fixed w-full h-full left-0 top-0 flex items-center justify-center bg-(--background)"
               >
                 <motion.div
                   initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
                   animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
                   exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
                   transition={{ duration: 0.5 }}
-                  className="div"
                 >
                   <button
+                    type="button"
+                    aria-label="Close navigation menu"
                     onClick={handleClose}
                     className="absolute top-0 p-4 right-4 text-(--foreground)"
                   >
@@ -118,7 +115,7 @@ function Navbar({
                           <li key={key}>
                             <Link
                               onClick={handleClose}
-                              className={`${JetBrainsMono.className} ${isActive && 'font-semibold'} ${isCTA && 'text-(--color-primary)'} p-2 rounded-lg relative`}
+                              className={`${jetBrainsMono.className} ${isActive && 'font-semibold'} ${isCTA && 'text-(--color-primary)'} p-2 rounded-lg relative`}
                               href={value}
                             >
                               {key}

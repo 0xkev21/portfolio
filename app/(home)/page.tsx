@@ -27,7 +27,7 @@ const HomePage = async () => {
           <div className="max-w-220 m-auto w-full">
             <Section
               sectionNumber="02"
-              title="Academic MileStones"
+              title="Academic Milestones"
               description="A non-linear route into engineering, marked by certifications and global rankings."
               id="academics"
             >
@@ -50,15 +50,19 @@ const HomePage = async () => {
           >
             <Skills />
           </Section>
-          <div className="md:flex gap-8 items-center" id="resume">
+          <div
+            className="grid md:grid-cols-2 gap-8 md:gap-12 items-center scroll-mt-16 py-[clamp(4rem,6vw,7rem)]"
+            id="resume"
+          >
             <Section
               sectionNumber="05"
               title="Request the Resume"
               description="Enter your details and the site emails my full resume automatically."
+              sectionClassName="py-0"
             >
               <ResumeSection />
             </Section>
-            <ResumeForm className="flex-1 basis-80" />
+            <ResumeForm />
           </div>
         </main>
       </MaxWidthWrapper>

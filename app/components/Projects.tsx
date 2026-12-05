@@ -1,13 +1,11 @@
 import { ArrowRight } from 'react-feather';
-import { getFeaturedProjectList, getProjectList } from '@/lib/file-helpers';
+import { getProjectList } from '@/lib/file-helpers';
 import Button from './Button';
 import ProjectCard from './ProjectCard';
 
 const Projects = async () => {
-  const [projects, allProjects] = await Promise.all([
-    getFeaturedProjectList(4),
-    getProjectList(),
-  ]);
+  const allProjects = await getProjectList();
+  const projects = allProjects.filter((p) => p.isFeatured).slice(0, 4);
 
   return (
     <div className="flex flex-col gap-6">

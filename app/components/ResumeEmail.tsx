@@ -80,7 +80,7 @@ export default function ResumeEmail({ name }: ResumeEmailProps) {
                             fontWeight: 600,
                           }}
                         >
-                          Here's my resume, as requested
+                          Here&apos;s my resume, as requested
                         </h2>
 
                         <p style={{ margin: 0, padding: 0, fontSize: '1em', paddingTop: '0.5em', paddingBottom: '0.5em' }}>
@@ -88,16 +88,39 @@ export default function ResumeEmail({ name }: ResumeEmailProps) {
                         </p>
 
                         <p style={{ margin: 0, padding: 0, fontSize: '1em', paddingTop: '0.5em', paddingBottom: '0.5em' }}>
-                          Thanks for stopping by my portfolio and requesting my resume. I've attached it to this email for your review.
+                          Thanks for stopping by my portfolio and requesting my resume. I&apos;ve attached it to this email for your review.
                         </p>
 
                         <p style={{ margin: 0, padding: 0, fontSize: '1em', paddingTop: '0.5em', paddingBottom: '0.5em' }}>
-                          If you'd like to chat about a potential role, collaboration, or just want to connect, feel free to reply to this email. I'd love to hear more about what you're working on.
+                          If you&apos;d like to chat about a potential role, collaboration, or just want to connect, feel free to reply to this email. I&apos;d love to hear more about what you&apos;re working on.
                         </p>
 
                         <p style={{ margin: 0, padding: 0, fontSize: '1em', paddingTop: '0.5em', paddingBottom: '0.5em' }}>
                           You can also explore more of my work here:
                         </p>
+
+                        <ul style={{ margin: 0, paddingLeft: '1.25em', paddingTop: '0.25em', paddingBottom: '0.75em', fontSize: '1em' }}>
+                          <li style={{ marginBottom: '0.25em' }}>
+                            <a href="https://hellokev.me" style={{ color: '#2563eb', textDecoration: 'underline' }}>
+                              Portfolio — hellokev.me
+                            </a>
+                          </li>
+                          <li style={{ marginBottom: '0.25em' }}>
+                            <a href="https://hellokev.me/projects" style={{ color: '#2563eb', textDecoration: 'underline' }}>
+                              Case Studies &amp; Live Demos — hellokev.me/projects
+                            </a>
+                          </li>
+                          <li style={{ marginBottom: '0.25em' }}>
+                            <a href="https://github.com/0xkev21" style={{ color: '#2563eb', textDecoration: 'underline' }}>
+                              GitHub — github.com/0xkev21
+                            </a>
+                          </li>
+                          <li>
+                            <a href="https://www.linkedin.com/in/0xkev/" style={{ color: '#2563eb', textDecoration: 'underline' }}>
+                              LinkedIn — linkedin.com/in/0xkev
+                            </a>
+                          </li>
+                        </ul>
 
                         <p style={{ margin: 0, padding: 0, fontSize: '1em', paddingTop: '0.5em', paddingBottom: '0.5em' }}>
                           Looking forward to connecting.

@@ -28,7 +28,7 @@ const Skills = () => {
             initial={initial}
             viewport={viewport}
             key={category}
-            className="hover:border-(--color-primary) transition-colors duration-750 p-6 flex-1 flex flex-col gap-4 border-(--color-border) border-2 rounded-xl"
+            className="hover:border-(--color-primary) transition-colors duration-300 p-6 flex-1 flex flex-col gap-4 border-(--color-border) border rounded-xl"
           >
             <div className="flex gap-2 items-center">
               <div className="p-2 bg-(--color-primary-subtle) rounded-lg border-(--color-primary) border">

@@ -1,9 +1,14 @@
-import { JetBrains_Mono } from 'next/font/google';
+import { jetBrainsMono } from '@/lib/fonts';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
-const JetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-});
+interface SectionProps extends ComponentPropsWithoutRef<'div'> {
+  children: ReactNode;
+  id?: string;
+  sectionNumber: string;
+  title: string;
+  description: string;
+  sectionClassName?: string;
+}
 
 const Section = ({
   children,
@@ -11,19 +16,17 @@ const Section = ({
   sectionNumber,
   title,
   description,
+  sectionClassName = 'py-[clamp(4rem,6vw,7rem)]',
   ...delegated
-}: {
-  children: any;
-  id?: string;
-  sectionNumber: string;
-  title: string;
-  description: string;
-}) => {
+}: SectionProps) => {
   return (
-    <section className="gap-4 flex flex-col py-[clamp(4rem,6vw,7rem)]" id={id}>
+    <section
+      className={`gap-4 flex flex-col scroll-mt-16 ${sectionClassName}`}
+      id={id}
+    >
       <div {...delegated}>
         <div
-          className={`${JetBrainsMono.className} flex gap-2 items-center text-(--color-primary) font-bold`}
+          className={`${jetBrainsMono.className} flex gap-2 items-center text-(--color-primary) font-bold`}
         >
           {sectionNumber} <span className="w-8 h-0.5 bg-(--color-primary)" />
         </div>

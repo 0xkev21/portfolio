@@ -8,7 +8,26 @@ import Image from 'next/image';
 import Button from './Button';
 import { motion, AnimatePresence } from 'motion/react';
 import { getCertLikes, incrementLike } from '../actions/certReactions';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { jetBrainsMono } from '@/lib/fonts';
+
+const GITHUB_URL = 'https://github.com/0xkev21';
+
+function renderInlineCode(text: string) {
+  return text.split(/(`[^`]+`)/g).map((part, i) => {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={i}
+          className={`${jetBrainsMono.className} text-[0.82em] text-(--color-primary) bg-(--color-primary)/10 px-1.5 py-0.5 rounded-md`}
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
 
 const CertModal = ({
   isOpen,
@@ -20,10 +39,13 @@ const CertModal = ({
   handleClose: () => void;
 }) => {
   const {
+    id = '',
     title = '',
     focus = '',
     issuer = '',
     imagePath = '',
+    imageWidth = 1200,
+    imageHeight = 800,
     application = '',
     skills = [],
     link = '',
@@ -33,23 +55,53 @@ const CertModal = ({
   const [likeCount, setLikeCount] = useState<number>();
 
   const pendingLikes = useRef(0);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const heartTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const flushLikes = useCallback((certId: string) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+
+    const likesToSend = pendingLikes.current;
+    if (likesToSend > 0 && certId) {
+      pendingLikes.current = 0;
+      void incrementLike(certId, likesToSend);
+    }
+  }, []);
 
   useEffect(() => {
-    if (isOpen && cert) {
-      const fetchLikes = async () => {
-        const count = (await getCertLikes(cert.id)) || 0;
+    if (!isOpen || !cert) return;
+
+    let cancelled = false;
+    const fetchLikes = async () => {
+      const count = (await getCertLikes(cert.id)) || 0;
+      if (!cancelled) {
         setLikeCount(count);
-      };
-      fetchLikes();
-    }
-  }, [isOpen, cert]);
+      }
+    };
+    void fetchLikes();
+
+    return () => {
+      cancelled = true;
+      flushLikes(cert.id);
+    };
+  }, [isOpen, cert, flushLikes]);
+
+  useEffect(() => {
+    return () => {
+      if (heartTimeoutRef.current) {
+        clearTimeout(heartTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const handleLike = () => {
     if (!cert) return;
 
     setIsLiking(true);
-    setLikeCount((prev) => (prev ? prev + 1 : 0 + 1));
+    setLikeCount((prev) => (prev ?? 0) + 1);
 
     pendingLikes.current += 1;
 
@@ -57,22 +109,23 @@ const CertModal = ({
       clearTimeout(timeoutRef.current);
     }
 
-    timeoutRef.current = setTimeout(async () => {
-      const likesToSend = pendingLikes.current;
-
-      if (likesToSend > 0) {
-        pendingLikes.current = 0;
-
-        await incrementLike(cert.id, likesToSend);
-      }
+    const targetCertId = cert.id;
+    timeoutRef.current = setTimeout(() => {
+      flushLikes(targetCertId);
     }, 500);
 
-    setTimeout(() => {
+    if (heartTimeoutRef.current) {
+      clearTimeout(heartTimeoutRef.current);
+    }
+    heartTimeoutRef.current = setTimeout(() => {
       setIsLiking(false);
     }, 1000);
   };
 
   const handleModalClose = () => {
+    if (id) {
+      flushLikes(id);
+    }
     handleClose();
     setLikeCount(undefined);
   };
@@ -103,7 +156,7 @@ const CertModal = ({
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
                   onClick={handleModalClose}
-                  className="fixed z-2 w-full h-full top-0 left-0 bg-(--foreground)/20 backdrop-blur-sm"
+                  className="fixed z-50 w-full h-full top-0 left-0 bg-(--foreground)/20 backdrop-blur-sm"
                 />
               </Dialog.Backdrop>
 
@@ -115,7 +168,7 @@ const CertModal = ({
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95, y: 20 }}
                       transition={{ duration: 0.4 }}
-                      className="z-3 md:h-10/11 border rounded-2xl border-(--color-border) md:max-w-180 inset-0 m-auto fixed flex flex-col w-full h-full bg-(--background) overflow-hidden"
+                      className="z-50 md:h-10/11 border rounded-2xl border-(--color-border) md:max-w-180 inset-0 m-auto fixed flex flex-col w-full h-full bg-(--background) overflow-hidden"
                     >
                       <div className="w-full shrink-0 px-5 flex py-3 justify-between items-center border-b border-(--color-border) bg-(--background)">
                         <Dialog.Title className="font-semibold text-(--color-primary) ">
@@ -123,6 +176,8 @@ const CertModal = ({
                           <span className="text-(--foreground)">{issuer}</span>
                         </Dialog.Title>
                         <button
+                          type="button"
+                          aria-label="Close certificate details"
                           onClick={handleModalClose}
                           className="p-2 border-(--color-border) border rounded-lg hover:bg-(--color-border)/50 transition-colors"
                         >
@@ -134,11 +189,11 @@ const CertModal = ({
                         <div className="shrink-0 w-full relative">
                           {imagePath && (
                             <Image
-                              width={0}
-                              height={0}
-                              sizes="100vw"
+                              width={imageWidth}
+                              height={imageHeight}
+                              sizes="(max-width: 768px) 100vw, 720px"
                               src={imagePath}
-                              alt={title}
+                              alt={`${title} certificate from ${issuer}`}
                               className="w-full h-auto"
                             />
                           )}
@@ -159,7 +214,7 @@ const CertModal = ({
                         <MaxWidthWrapper>
                           <div className="space-y-4 text-(--foreground)">
                             <div>
-                              <strong className="text-((--foreground)) text-lg block mb-1">
+                              <strong className="text-(--heading) text-lg block mb-1">
                                 The Focus:
                               </strong>
                               <Dialog.Description className=" leading-relaxed">
@@ -167,27 +222,31 @@ const CertModal = ({
                               </Dialog.Description>
                             </div>
                             <div>
-                              <strong className="text-((--foreground)) text-lg block mb-1">
+                              <strong className="text-(--heading) text-lg block mb-1">
                                 The Application:
                               </strong>
-                              <p className="leading-relaxed">{application}</p>
+                              <p className="leading-relaxed">
+                                {renderInlineCode(application)}
+                              </p>
                             </div>
                           </div>
                           <div className="my-6 pt-4 border-t border-(--color-border) flex flex-col gap-2">
-                            <strong className="text-((--foreground)) text-lg block mb-1">
+                            <strong className="text-(--heading) text-lg block">
                               What I Learned:
                             </strong>
-                            {skills.map((skill) => (
-                              <div
-                                key={skill}
-                                className="border border-(--color-primary) flex items-start gap-2 px-3 py-2 bg-(--color-primary-subtle) text-(--foreground) text-sm rounded-lg"
-                              >
-                                <div className="flex items-center">
-                                  <Check size={16} />
-                                </div>
-                                <span>{skill}</span>
-                              </div>
-                            ))}
+                            <ul className="flex flex-col divide-y divide-(--color-border)/60">
+                              {skills.map((skill) => (
+                                <li
+                                  key={skill}
+                                  className="flex items-start gap-3 py-2.5 text-sm leading-relaxed text-(--foreground)"
+                                >
+                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-(--color-primary-subtle) text-(--color-primary)">
+                                    <Check size={12} strokeWidth={2.5} />
+                                  </span>
+                                  <span>{renderInlineCode(skill)}</span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         </MaxWidthWrapper>
                       </div>
@@ -202,6 +261,7 @@ const CertModal = ({
                               isLinkBtn={true}
                               type="primary"
                               target="_blank"
+                              rel="noopener noreferrer"
                             >
                               <ArrowUp className="rotate-45" />
                               Check Certificate
@@ -209,10 +269,11 @@ const CertModal = ({
                           ) : (
                             <Button
                               className="flex flex-1 justify-center"
-                              href={link}
+                              href={GITHUB_URL}
                               isLinkBtn={true}
                               type="primary"
                               target="_blank"
+                              rel="noopener noreferrer"
                             >
                               <GitHub />
                               Check Projects on GitHub
@@ -221,11 +282,12 @@ const CertModal = ({
                         </div>
                         <Button
                           type="secondary"
+                          aria-label="Like certificate"
                           onClick={handleLike}
                           className="flex items-center justify-center gap-2 px-4"
                         >
                           <Heart className="text-(--color-error) fill-(--color-error) scale-110 transition-transform" />
-                          {likeCount && likeCount > 0 && (
+                          {likeCount !== undefined && likeCount > 0 && (
                             <span className="font-semibold text-sm tabular-nums">
                               {likeCount}
                             </span>

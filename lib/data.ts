@@ -20,6 +20,8 @@ export interface ContinuousLearningCert {
   skills: string[];
   link?: string;
   imagePath: string;
+  imageWidth: number;
+  imageHeight: number;
 }
 
 export const AcademicData: Array<Academic> = [
@@ -74,6 +76,8 @@ export const continuousLearning: ContinuousLearningCert[] = [
     title: 'The Joy of React',
     issuer: 'Josh Comeau',
     imagePath: '/certs/josh-joy-of-react.png',
+    imageWidth: 1123,
+    imageHeight: 804,
     focus: 'React fundamentals, component lifecycles, and custom hooks.',
     application:
       'Used strict state management to avoid extra re-renders and keep Next.js frontend apps fast and interactive.',
@@ -89,6 +93,8 @@ export const continuousLearning: ContinuousLearningCert[] = [
     id: 'odin-project',
     title: 'Foundations',
     imagePath: '/certs/odin-project-foundations.png',
+    imageWidth: 1864,
+    imageHeight: 995,
     issuer: 'The Odin Project',
     focus: 'Building web apps from scratch without heavy frameworks.',
     application:
@@ -104,6 +110,8 @@ export const continuousLearning: ContinuousLearningCert[] = [
     id: 'master-dev-node',
     title: 'Node.js Introduction',
     imagePath: '/certs/master.dev-node-intro.png',
+    imageWidth: 1137,
+    imageHeight: 806,
     issuer: 'master.dev',
     focus:
       'Node.js runtime mechanics, non-blocking I/O, filesystem persistence, and built-in HTTP servers.',
@@ -118,28 +126,30 @@ export const continuousLearning: ContinuousLearningCert[] = [
     ],
     link: 'https://static.frontendmasters.com/ud/c/b5b5bee3ad/ehyaBEyiou/node-js-v3-masterdev.pdf',
   },
-  {
-    id: 'boot-dev-linux',
-    title: 'Learn Linux',
-    imagePath: '/certs/boot.dev-linux.png',
-    issuer: 'Boot.dev',
-    focus:
-      'Unix command-line tools, filesystem layout, process management, and shell configuration.',
-    application:
-      'Improved my local workflow by managing dependencies from the terminal and tightening file permissions.',
-    skills: [
-      'Run file and directory operations from the terminal',
-      'Configure PATH variables and run shell scripts safely',
-      'Pipe stdin and stdout between CLI tools like grep and find',
-      'Manage user accounts, sudo access, and file permissions',
-      'Install dev tools with package managers like APT and Webi',
-    ],
-    link: 'https://www.boot.dev/certificates/09cbe831-85e0-4439-b7e0-7cadfb66d3dc',
-  },
+  // {
+  //   id: 'boot-dev-linux',
+  //   title: 'Learn Linux',
+  //   imagePath: '/certs/boot.dev-linux.png',
+  //   issuer: 'Boot.dev',
+  //   focus:
+  //     'Unix command-line tools, filesystem layout, process management, and shell configuration.',
+  //   application:
+  //     'Improved my local workflow by managing dependencies from the terminal and tightening file permissions.',
+  //   skills: [
+  //     'Run file and directory operations from the terminal',
+  //     'Configure PATH variables and run shell scripts safely',
+  //     'Pipe stdin and stdout between CLI tools like grep and find',
+  //     'Manage user accounts, sudo access, and file permissions',
+  //     'Install dev tools with package managers like APT and Webi',
+  //   ],
+  //   link: 'https://www.boot.dev/certificates/09cbe831-85e0-4439-b7e0-7cadfb66d3dc',
+  // },
   {
     id: 'fcc-js-algos',
     title: 'JavaScript v7',
     imagePath: '/certs/fcc-javascript-v7.png',
+    imageWidth: 1119,
+    imageHeight: 746,
     issuer: 'freeCodeCamp',
     focus: 'Algorithms, problem solving, and data structure manipulation.',
     application:
@@ -156,6 +166,8 @@ export const continuousLearning: ContinuousLearningCert[] = [
     id: 'fcc-responsive-web',
     title: 'Responsive Web Design v8',
     imagePath: '/certs/fcc-web-design.png',
+    imageWidth: 1233,
+    imageHeight: 824,
     issuer: 'freeCodeCamp',
     focus: 'Modern CSS, CSS Grid, Flexbox, and fluid typography.',
     application:
@@ -172,6 +184,8 @@ export const continuousLearning: ContinuousLearningCert[] = [
     id: 'datacamp-github',
     title: 'GitHub Foundations',
     imagePath: '/certs/datacamp-github-foundations.png',
+    imageWidth: 1137,
+    imageHeight: 650,
     issuer: 'DataCamp',
     focus: 'Version control, pull request workflows, GitHub Projects, and repository setup.',
     application:
@@ -189,15 +203,27 @@ export const continuousLearning: ContinuousLearningCert[] = [
 export const skills = [
   {
     category: 'frontend',
-    skills: ['JavaScript', 'Tailwind', 'React', 'Next.js'],
+    skills: [
+      'TypeScript',
+      'React & Next.js',
+      'Tailwind CSS',
+      'React Native',
+      'Three.js & GSAP',
+    ],
   },
   {
     category: 'backend',
-    skills: ['REST APIs', 'SQL', 'Firebase'],
+    skills: [
+      'Node.js',
+      'SQL (PostgreSQL & MySQL)',
+      'Supabase & Firebase',
+      'PHP',
+      'REST APIs',
+    ],
   },
   {
     category: 'environment',
-    skills: ['Figma', 'Linux', 'Git & GitHub'],
+    skills: ['Tauri', 'Linux', 'Git & GitHub', 'Figma'],
   },
 ];
 

@@ -2,27 +2,22 @@
 import Link from 'next/link';
 import Logo from './Logo';
 import MaxWidthWrapper from './MaxWidthWrapper';
-import { Menu, Moon, X } from 'react-feather';
-import { JetBrains_Mono } from 'next/font/google';
+import { Menu, X } from 'react-feather';
+import { jetBrainsMono } from '@/lib/fonts';
 import Navbar from './Navbar';
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import ThemeToggle from './ThemeToggle';
 
-const JetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-});
-
 function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
-  const headerRef = React.useRef(null);
+  const headerRef = React.useRef<HTMLElement | null>(null);
 
   return (
-    <div
+    <header
       id="main-nav-header"
       ref={headerRef}
-      className={`${JetBrainsMono.className} z-1 border-b border-(--color-border) py-2 text-sm fixed top-0 inset-x-0 w-full bg-(--background)`}
+      className={`${jetBrainsMono.className} z-40 border-b border-(--color-border) py-2 text-sm fixed top-0 inset-x-0 w-full bg-(--background)/80 backdrop-blur-md`}
     >
       <MaxWidthWrapper>
         <div className="flex flex-row justify-between items-center gap-4">
@@ -46,6 +41,11 @@ function Header() {
           </div>
           <div className="md:hidden block">
             <button
+              type="button"
+              aria-label={
+                isOpen ? 'Close navigation menu' : 'Open navigation menu'
+              }
+              aria-expanded={isOpen}
               onClick={() => {
                 setIsOpen(!isOpen);
               }}
@@ -59,7 +59,6 @@ function Header() {
                     animate={{ scaleY: 1 }}
                     exit={{ scaleY: 0 }}
                     transition={{ duration: 0.15 }}
-                    className="dev"
                   >
                     <X className="w-5 stroke-(--foreground)" />
                   </motion.div>
@@ -70,7 +69,6 @@ function Header() {
                     animate={{ scaleY: 1 }}
                     exit={{ scaleY: 0 }}
                     transition={{ duration: 0.15 }}
-                    className="div"
                   >
                     <Menu className="w-5 stroke-(--foreground)" />
                   </motion.div>
@@ -80,7 +78,7 @@ function Header() {
           </div>
         </div>
       </MaxWidthWrapper>
-    </div>
+    </header>
   );
 }
 

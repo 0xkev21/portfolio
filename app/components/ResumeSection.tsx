@@ -1,7 +1,5 @@
-import { JetBrains_Mono } from 'next/font/google';
+import { jetBrainsMono } from '@/lib/fonts';
 import { CheckCircle, Mail } from 'react-feather';
-
-const JetBrainsMono = JetBrains_Mono({ subsets: ['latin'] });
 
 const ResumeSection = ({ ...delegated }) => {
   return (
@@ -9,13 +7,16 @@ const ResumeSection = ({ ...delegated }) => {
       <div className="flex flex-col gap-2">
         <p className="flex gap-2">
           <Mail className="stroke-(--color-primary)" />
-          <span className={`${JetBrainsMono.className}`}>
+          <a
+            href="mailto:contact@hellokev.me"
+            className={`${jetBrainsMono.className} hover:text-(--color-primary) hover:underline underline-offset-4 transition-colors`}
+          >
             contact@hellokev.me
-          </span>
+          </a>
         </p>
         <p className="flex gap-2">
           <CheckCircle className="stroke-(--color-primary)" />
-          <span className={`${JetBrainsMono.className}`}>
+          <span className={`${jetBrainsMono.className}`}>
             replies within 24 hours
           </span>
         </p>

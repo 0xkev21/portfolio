@@ -1,13 +1,8 @@
 'use client';
 import { motion } from 'motion/react';
 import { ArrowUp } from 'react-feather';
-import { JetBrains_Mono } from 'next/font/google';
+import { jetBrainsMono } from '@/lib/fonts';
 import { ReactNode } from 'react';
-
-const JetBrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
-});
 
 type Direction = 'top' | 'right' | 'bottom' | 'left';
 
@@ -37,7 +32,7 @@ const ScrollHint = ({
 }) => {
   return (
     <div className={className}>
-      <div className={`${JetBrainsMono.className} flex gap-2 items-start`}>
+      <div className={`${jetBrainsMono.className} flex gap-2 items-start`}>
         <motion.div
           transition={{
             type: 'spring',
@@ -47,7 +42,6 @@ const ScrollHint = ({
             repeatType: 'mirror',
           }}
           animate={AnimateMap[to]['animate']}
-          className="div"
         >
           <ArrowUp size={14} className={AnimateMap[to]['rotate']} />
         </motion.div>

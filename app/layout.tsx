@@ -5,6 +5,7 @@ import { MotionConfig } from 'motion/react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { Analytics } from '@vercel/analytics/next';
+import { jetBrainsMono } from '@/lib/fonts';
 
 const IBMPlexSans = IBM_Plex_Sans({
   variable: '--font-ibm-plex-sans',
@@ -36,14 +37,6 @@ export const metadata: Metadata = {
       'Explore my projects, skills, and experience shipping across web, mobile, and desktop.',
     url: 'https://hellokev.me',
     siteName: "Kev's Portfolio",
-    images: [
-      {
-        url: 'https://hellokev.me/profile.jpeg',
-        width: 1200,
-        height: 630,
-        alt: 'Kev | Full-Stack Developer',
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
@@ -52,7 +45,6 @@ export const metadata: Metadata = {
     title: 'Kev | Full-Stack Developer',
     description:
       'Portfolio of Kev, a Full-Stack Developer building across web, mobile, and desktop.',
-    images: ['https://hellokev.me/profile.jpeg'],
   },
   robots: {
     index: true,
@@ -69,7 +61,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className={`${IBMPlexSans.variable} h-full antialiased overflow-x-clip`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${IBMPlexSans.variable} ${jetBrainsMono.variable} h-full antialiased overflow-x-clip`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{

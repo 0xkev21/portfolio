@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
             <span>Back to Home</span>
           </Link>
 
-          <h1 className="text-3xl font-bold tracking-tight text-(--foreground) md:text-5xl">
+          <h1 className="text-3xl font-bold tracking-tight text-(--heading) md:text-5xl">
             All Projects
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-(--foreground)/80 md:text-base">

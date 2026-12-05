@@ -4,14 +4,11 @@ import { usePathname } from 'next/navigation'; // 1. Import usePathname
 
 function useActiveSection(sectionIds: string[]) {
   const pathname = usePathname();
-  
-  const [activeSection, setActiveSection] = React.useState(
-    pathname === '/' ? '/#about' : ''
-  );
+
+  const [activeSection, setActiveSection] = React.useState('/#about');
 
   React.useEffect(() => {
     if (pathname !== '/') {
-      setActiveSection('');
       return;
     }
 
@@ -44,7 +41,7 @@ function useActiveSection(sectionIds: string[]) {
     };
   }, [pathname, sectionIds]);
 
-  return activeSection;
+  return pathname === '/' ? activeSection : '';
 }
 
 export default useActiveSection;

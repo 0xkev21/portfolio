@@ -68,7 +68,7 @@ const ResumeForm = ({ ...delegated }) => {
           setState({ message: result.error, result: 'error' });
         } else {
           setState({
-            message: 'Resume sent!, Check your inbox.',
+            message: 'Resume sent! Check your inbox.',
             result: 'success',
           });
         }
@@ -88,13 +88,14 @@ const ResumeForm = ({ ...delegated }) => {
     >
       <form
         action={handleSubmit}
-        className="flex flex-col gap-4 md:gap-6 px-3 md:px-6 -mt-8 md:mt-12 py-5 md:py-8 border-2 border-(--color-border) rounded-xl"
+        className="flex flex-col gap-4 md:gap-6 px-4 md:px-6 py-5 md:py-8 border border-(--color-border) bg-(--foreground)/[0.02] rounded-xl"
       >
         <Input
           type="text"
           placeholder="Michael's Lab"
           label="Name or Company Name"
           name="name"
+          autoComplete="name"
           required
         />
         <Input
@@ -102,10 +103,13 @@ const ResumeForm = ({ ...delegated }) => {
           placeholder="mail@michael.com"
           label="Email"
           name="email"
+          autoComplete="email"
           required
         />
         {state.result !== 'idle' && (
           <p
+            role="status"
+            aria-live="polite"
             className={`text-sm border p-2 rounded-lg ${statusStyles[state.result as keyof typeof statusStyles]}`}
           >
             {state.message}

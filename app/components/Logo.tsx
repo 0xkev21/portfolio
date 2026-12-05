@@ -1,8 +1,7 @@
-import { Roboto } from "next/font/google";
+import { Roboto } from 'next/font/google';
 
 const roboto = Roboto({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ['latin'],
 });
 
 function Logo() {

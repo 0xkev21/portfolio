@@ -1,13 +1,5 @@
-'use client';
-import React from 'react';
-
 const Timestamp = () => {
-  const [year, setYear] = React.useState<number>();
-  React.useEffect(() => {
-    const date = new Date();
-    setYear(date.getFullYear());
-  }, []);
-  return year;
+  return <>{new Date().getFullYear()}</>;
 };
 
 export default Timestamp;
