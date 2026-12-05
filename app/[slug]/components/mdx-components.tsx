@@ -7,6 +7,10 @@ import ArchitectureDiagram from './ArchitectureDiagram';
 import CodeBlock from './CodeBlock';
 import PerformanceMetrics from './PerformanceMetrics';
 import InteractiveColorPalette from './InteractiveColorPalette';
+import OfflineSyncPlayground from './OfflineSyncPlayground';
+import CrossPlatformBuildMatrix from './CrossPlatformBuildMatrix';
+import PalindromePoemScrubber from './PalindromePoemScrubber';
+import ParticleFieldLab from './ParticleFieldLab';
 
 export const mdxComponents: MDXComponents = {
   AudioVisualizerDemo,
@@ -17,4 +21,8 @@ export const mdxComponents: MDXComponents = {
   CodeBlock,
   PerformanceMetrics,
   InteractiveColorPalette,
+  OfflineSyncPlayground,
+  CrossPlatformBuildMatrix,
+  PalindromePoemScrubber,
+  ParticleFieldLab,
 };

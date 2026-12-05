@@ -3,7 +3,8 @@ import { getProject, getProjectList } from '@/lib/file-helpers';
 import { notFound } from 'next/navigation';
 import MaxWidthWrapper from '../components/MaxWidthWrapper';
 import { JetBrains_Mono } from 'next/font/google';
-import { ArrowUp, GitHub } from 'react-feather';
+import { ArrowLeft, ArrowUp, GitHub } from 'react-feather';
+import Link from 'next/link';
 import Button from '../components/Button';
 import Image from 'next/image';
 import { Metadata, ResolvingMetadata } from 'next';
@@ -57,6 +58,7 @@ export async function generateMetadata(
 
 const tailwindProses = `text-(--foreground)/90 
   prose-p:text-(--foreground)/90
+  md:prose-p:text-justify
   prose-li:text-(--foreground)/90
   
   prose-headings:text-(--foreground)
@@ -101,6 +103,13 @@ const ProjectPage = async ({ params }: { params: { slug: string } }) => {
   return (
     <MaxWidthWrapper>
       <article className="max-w-3xl text-pretty m-auto grid gap-6 py-[clamp(4rem,10vw,6rem)]">
+        <Link
+          href="/projects"
+          className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-(--foreground)/75 transition-colors hover:text-(--color-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)"
+        >
+          <ArrowLeft size={14} />
+          <span>All Projects</span>
+        </Link>
         <header className="grid gap-4">
           <h1 className="text-3xl md:text-5xl font-bold mb-2">
             {frontmatter.title}

@@ -22,14 +22,16 @@ type ButtonProps = LinkBtn | Btn;
 const Button = (props: ButtonProps) => {
   const { type = 'primary', children, className = '' } = props;
 
-  let classNameBtn = 'bg-(--color-primary) text-(--background)';
+  let classNameBtn =
+    'bg-(--color-primary) text-(--background) border border-(--color-primary) hover:opacity-90';
   if (type === 'secondary') {
-    classNameBtn = 'text-(--foreground) border-3 border-(--color-border)';
+    classNameBtn =
+      'text-(--foreground) bg-(--foreground)/[0.04] border border-(--foreground)/20 hover:border-(--color-primary)/60 hover:bg-(--foreground)/[0.07]';
   }
 
   const innerContent = (
     <div
-      className={`h-full w-full text-xs md:text-sm font-semibold flex gap-2 items-center justify-center px-4 sm:px-6 py-3 rounded-lg ${classNameBtn}`}
+      className={`h-full w-full whitespace-nowrap text-xs md:text-sm font-semibold flex gap-2 items-center justify-center px-4 sm:px-6 py-3 rounded-lg transition-colors ${classNameBtn}`}
     >
       {children}
     </div>
@@ -38,7 +40,7 @@ const Button = (props: ButtonProps) => {
   if (props.isLinkBtn) {
     const { isLinkBtn, type, className, ...rest } = props;
     return (
-      <Link className={`${className} block`} {...rest}>
+      <Link className={`block ${className ?? ''}`} {...rest}>
         {innerContent}
       </Link>
     );
@@ -46,7 +48,7 @@ const Button = (props: ButtonProps) => {
 
   const { isLinkBtn, type: _t, href, className: _c, ...rest } = props;
   return (
-    <button className={`${className} block`} {...rest}>
+    <button className={`block ${className ?? ''}`} {...rest}>
       {innerContent}
     </button>
   );

@@ -204,3 +204,14 @@ export const skills = [
     skills: ['Figma', 'Linux', 'Git & GitHub'],
   },
 ];
+
+/**
+ * Fixed 4 featured projects shown in the home page bento grid (in exact order).
+ * Swap or reorder slugs here to change which 4 projects are featured.
+ */
+export const FEATURED_PROJECT_SLUGS = [
+  'laurel-tarot',
+  'palindrome-of-a-fall',
+  'class-ledger',
+  'business-suite-voice-note',
+] as const;

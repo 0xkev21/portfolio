@@ -1,0 +1,28 @@
+---
+title: "Palindrome of a Fall"
+description: "An interactive scroll narrative combining a Three.js GPU point cloud, Canvas 2D environment, and Web Audio soundscape."
+tech: ["Three.js", "GSAP", "Web Audio"]
+github: "https://github.com/0xkev21/palindrome-of-a-fall"
+live: "https://palindrome-of-a-fall.vercel.app"
+imagePath: "/projects/palindrome-of-a-fall.jpg"
+isFeatured: true
+prior: 2
+---
+
+**Palindrome of a Fall** is an interactive scroll narrative exploring the difference between falling and flying.
+Scrolling down carries the reader through seven acts of collapse until reaching an obsidian mirror at bedrock (`p > 0.94`); scrolling back up flips the state machine so the exact same seven lines play in reverse as an ascent manifesto.
+
+## Reversible Seven-Act State Machine
+Instead of duplicating story content, `main.js` and `src/poem.js` drive a single 0-to-1 scroll progress variable through GSAP ScrollTrigger and Lenis smooth scrolling.
+Once the reader hits bedrock past `0.94`, `truthMode` transitions from `0` to `1` over `1.8s` — simultaneously inverting the stanza reading order, swapping the scene artwork set, shifting the palette, and crossfading the stereo Web Audio stems.
+
+<PalindromePoemScrubber />
+
+## GPU Point Clouds & Explicit Render Loop
+The page uses zero UI framework: the DOM is hand-authored and the render loop is driven explicitly.
+`ParticleImageEngine` samples 16:9 scene frames into a Three.js shader grid (`260 × 146`, 37,960 points) with pointer repulsion and zero-G flutter, layered behind a Canvas 2D environment engine for monoliths, slipstream, and reflections — while honoring `prefers-reduced-motion` by disabling drift and repulsion without breaking the narrative.
+
+<ParticleFieldLab />
+
+## The Outcome
+Building everything directly on Three.js, Canvas 2D, GSAP, and the Web Audio API gave full frame-by-frame control over pacing, soundscape transitions, and typography.

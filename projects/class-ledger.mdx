@@ -1,0 +1,28 @@
+---
+title: "Class Ledger"
+description: "An offline-first student treasury, dues, and fine management app built for Android, Linux desktop, and Web."
+tech: ["TypeScript", "React Native", "Tauri", "Supabase"]
+github: "https://github.com/0xkev21/class-ledger"
+live: "https://0xkev21.github.io/class-ledger/landing"
+imagePath: "/projects/class-ledger.png"
+isFeatured: true
+prior: 1
+---
+
+Managing classroom funds, event donations, and disciplinary fines usually devolves into scattered paper notebooks and buried chat messages.
+I built **Class Ledger** specifically for university class representatives and student treasurers who need instant offline recording on campus paired with optional cloud sync across devices.
+
+## Offline-First Storage & Queue Reconciliation
+Every fine, fee collection, and roster edit commits immediately to local `AsyncStorage` so the UI never blocks on cellular connectivity.
+When the device goes offline, `src/storage/sync.ts` tracks `hasPendingPush` along with an explicit `pendingDeletes` tombstone list in `@ec_treasury_sync_queue_v1`, then replays upserts and deletes into a Row-Level-Security-isolated Supabase PostgreSQL schema once connectivity returns.
+
+<OfflineSyncPlayground />
+
+## One Codebase Across Mobile, Desktop & Web
+Rather than maintaining separate apps, Class Ledger compiles one React 19 + TypeScript + NativeWind codebase across Expo SDK 58 (Android APK & AAB), Tauri v2 (Linux `.deb` & `.AppImage`), and a static Metro web export via GitHub Actions.
+It also ships bilingual English and Myanmar (Burmese) localization, KBZPay/WavePay broadcast templates, and formula-injection-sanitized CSV/JSON exports.
+
+<CrossPlatformBuildMatrix />
+
+## The Outcome
+Class Ledger turns messy classroom bookkeeping into a reliable, multi-platform workflow with zero cloud lock-in and clean auditability for student treasurers.

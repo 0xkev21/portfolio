@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   icons: '/favicon.ico',
   title: { default: "Kev's Portfolio", template: '%s | Kev' },
   description:
-    'Portfolio of Kev, a Full-Stack Web Developer based in Mandalay, Myanmar. Specializing in Next.js, React, PHP, and building dynamic web applications.',
+    'Portfolio of Kev, a Full-Stack Developer based in Mandalay, Myanmar. Shipping reliable products across web, mobile, and desktop with Next.js, React, React Native, Tauri, and SQL.',
   keywords: [
     'Kev',
     'Web Developer',
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   authors: [{ name: 'Kev' }],
   creator: 'Kev',
   openGraph: {
-    title: 'Kev | Web Developer',
+    title: 'Kev | Full-Stack Developer',
     description:
-      'Explore my projects, skills, and experience in building robust web applications.',
+      'Explore my projects, skills, and experience shipping across web, mobile, and desktop.',
     url: 'https://hellokev.me',
     siteName: "Kev's Portfolio",
     images: [
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         url: 'https://hellokev.me/profile.jpeg',
         width: 1200,
         height: 630,
-        alt: 'Kev | Web Developer',
+        alt: 'Kev | Full-Stack Developer',
       },
     ],
     locale: 'en_US',
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kev | Web Developer',
+    title: 'Kev | Full-Stack Developer',
     description:
-      'Portfolio of Kev, a Full-Stack Web Developer specializing in Next.js and React.',
+      'Portfolio of Kev, a Full-Stack Developer building across web, mobile, and desktop.',
     images: ['https://hellokev.me/profile.jpeg'],
   },
   robots: {
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col overflow-x-clip">
         <MotionConfig reducedMotion="user">
           <Header />
           <div className="mt-12">{children}</div>
