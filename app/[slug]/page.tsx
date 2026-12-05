@@ -7,6 +7,7 @@ import { ArrowUp, GitHub } from 'react-feather';
 import Button from '../components/Button';
 import Image from 'next/image';
 import { Metadata, ResolvingMetadata } from 'next';
+import { mdxComponents } from './components/mdx-components';
 
 export async function generateStaticParams() {
   const projects = await getProjectList();
@@ -47,7 +48,7 @@ export async function generateMetadata(
         images: [frontmatter.imagePath],
       },
     };
-  } catch (error) {
+  } catch {
     return {
       title: 'Project Not Found',
     };
@@ -87,79 +88,84 @@ const JetBrainsMono = JetBrains_Mono({
 
 const ProjectPage = async ({ params }: { params: { slug: string } }) => {
   const { slug } = await params;
-  try {
-    const { frontmatter, content } = await getProject(slug);
-    return (
-      <MaxWidthWrapper>
-        <article className="max-w-3xl text-pretty m-auto grid gap-6 py-[clamp(4rem,10vw,6rem)]">
-          <header className="grid gap-4">
-            <h1 className="text-3xl md:text-5xl font-bold mb-2">
-              {frontmatter.title}
-            </h1>
-            <p className="font-light">{frontmatter.description}</p>
-            <ul
-              className={`${JetBrainsMono.className} text-xs flex flex-wrap gap-2 items-center`}
-            >
-              {frontmatter.tech.map((tech: string, index: number) => {
-                return (
-                  <li
-                    className="p-2 border-(--color-border) border bg-(--foreground)/3 rounded-lg"
-                    key={index}
-                  >
-                    {tech}
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="w-full">
-              <Image
-                src={frontmatter.imagePath}
-                alt={frontmatter.title}
-                width={0}
-                height={0}
-                sizes="100vw"
-                className="w-full h-auto"
-              />
-            </div>
-          </header>
-          <div
-            className={`${tailwindProses} max-w-none prose text-md text-(--foreground)`}
-          >
-            <MDXRemote source={content} />
-          </div>
-          <div className="flex gap-2 items-stretch">
-            {frontmatter.github && (
-              <Button
-                type="secondary"
-                href={frontmatter.github}
-                isLinkBtn
-                className="w-full"
-                target="_blank"
-              >
-                <GitHub size={14} />
-                Source
-              </Button>
-            )}
 
-            {frontmatter.live && (
-              <Button
-                isLinkBtn
-                type="primary"
-                href={frontmatter.live}
-                className="w-full"
-                target="_blank"
-              >
-                <ArrowUp size={14} className="rotate-45" />
-                View Live
-              </Button>
-            )}
-          </div>
-        </article>
-      </MaxWidthWrapper>
-    );
-  } catch (error) {
+  let project: Awaited<ReturnType<typeof getProject>>;
+  try {
+    project = await getProject(slug);
+  } catch {
     notFound();
   }
+
+  const { frontmatter, content } = project;
+
+  return (
+    <MaxWidthWrapper>
+      <article className="max-w-3xl text-pretty m-auto grid gap-6 py-[clamp(4rem,10vw,6rem)]">
+        <header className="grid gap-4">
+          <h1 className="text-3xl md:text-5xl font-bold mb-2">
+            {frontmatter.title}
+          </h1>
+          <p className="font-light">{frontmatter.description}</p>
+          <ul
+            className={`${JetBrainsMono.className} text-xs flex flex-wrap gap-2 items-center`}
+          >
+            {frontmatter.tech.map((tech: string, index: number) => {
+              return (
+                <li
+                  className="p-2 border-(--color-border) border bg-(--foreground)/3 rounded-lg"
+                  key={index}
+                >
+                  {tech}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="w-full">
+            <Image
+              src={frontmatter.imagePath}
+              alt={frontmatter.title}
+              width={0}
+              height={0}
+              sizes="100vw"
+              className="w-full h-auto"
+            />
+          </div>
+        </header>
+        <div
+          className={`${tailwindProses} max-w-none prose text-md text-(--foreground)`}
+        >
+          <MDXRemote source={content} components={mdxComponents} />
+        </div>
+        <div className="flex gap-2 items-stretch">
+          {frontmatter.github && (
+            <Button
+              type="secondary"
+              href={frontmatter.github}
+              isLinkBtn
+              className="w-full"
+              target="_blank"
+            >
+              <GitHub size={14} />
+              Source
+            </Button>
+          )}
+
+          {frontmatter.live && (
+            <Button
+              isLinkBtn
+              type="primary"
+              href={frontmatter.live}
+              className="w-full"
+              target="_blank"
+            >
+              <ArrowUp size={14} className="rotate-45" />
+              View Live
+            </Button>
+          )}
+        </div>
+      </article>
+    </MaxWidthWrapper>
+  );
 };
 
 export default ProjectPage;

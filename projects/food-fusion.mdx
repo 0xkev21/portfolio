@@ -16,34 +16,45 @@ FoodFusion is a return to core web fundamentals.
 
 ## The Architecture: Pure Server-Side Rendering
 FoodFusion is built entirely on a pure PHP architecture.
-It handles routing, business logic, user authentication,
-and dynamic HTML generation directly on the server.
+It handles routing, business logic, session-based authentication,
+and dynamic HTML generation directly on the server, paired with lightweight AJAX endpoints for interactive comments and ratings.
 The data layer is powered by a relational MySQL database,
 ensuring strict data integrity for recipes, users, and reviews.
 
-{/* <ArchitectureDiagram 
+<ArchitectureDiagram 
   client="Browser" 
   server="Apache / PHP" 
   database="MySQL" 
-/> */}
+/>
 
 ## The Crucible: Security & Data Flow
 When you don't use a framework, you are entirely responsible for your own security.
-The biggest technical challenge was engineering a secure data pipeline. 
+The biggest technical challenge was engineering a secure authentication and data pipeline. 
 
-I had to manually implement session management and secure the database against vulnerabilities. 
+I had to manually implement session lockouts after repeated failed logins, bcrypt password hashing, and parameterized database queries.
 
-{/* <CodeBlock language="php" title="Secure PDO Implementation">
-{`// Example of strict prepared statements to prevent SQL injection
-$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email LIMIT 1');
-$stmt->execute(['email' => $sanitized_email]);
-$user = $stmt->fetch();
-`}
-</CodeBlock> */}
+<CodeBlock
+  language="php"
+  title="Secure MySQLi Implementation (auth.php)"
+  interactiveSqlDemo={true}
+>
+{`// Parameterized MySQLi query with 3-attempt session lockout (auth.php)
+$stmt = $con->prepare("SELECT id, firstName, lastName, email, password, createdAt FROM users WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$result = $stmt->get_result();
 
-By strictly enforcing PDO prepared statements,
-sanitizing all user inputs against XSS,
-and managing secure HTTP-only cookies for sessions,
+if ($row = $result->fetch_assoc()) {
+  if (password_verify($password, $row['password'])) {
+    unset($_SESSION['login_attempts'], $_SESSION['lockout_until']);
+    $_SESSION['user_id'] = $row['id'];
+  }
+}`}
+</CodeBlock>
+
+By strictly enforcing MySQLi prepared statements with `bind_param`,
+hashing credentials with `password_hash`,
+and locking repeated failed login attempts via server-side sessions,
 I ensured the application is robust and production-safe. 
 
 ## The Outcome
