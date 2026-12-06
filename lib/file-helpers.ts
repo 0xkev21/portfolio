@@ -7,6 +7,16 @@ import { getChromeWebStoreUserLabel } from './live-stats';
 
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
 
+/**
+ * Thrown when a requested project slug is invalid or does not exist in `projects/`.
+ */
+export class ProjectNotFoundError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ProjectNotFoundError';
+  }
+}
+
 export interface ProjectFrontmatter {
   title: string;
   description: string;
@@ -112,10 +122,30 @@ export const getProject = async (
   imageHeight: number;
 }> => {
   if (!SLUG_PATTERN.test(slug)) {
-    throw new Error(`Invalid project slug: ${slug}`);
+    throw new ProjectNotFoundError(`Invalid project slug: ${slug}`);
   }
 
-  const rawContent = await readFile(`/projects/${slug}.mdx`);
+  let rawContent: Buffer;
+  try {
+    rawContent = await readFile(`/projects/${slug}.mdx`);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException)?.code === 'ENOENT') {
+      let projectsDirExists = false;
+      try {
+        await fs.access(
+          path.join(/*turbopackIgnore: true*/ process.cwd(), 'projects'),
+        );
+        projectsDirExists = true;
+      } catch {
+        projectsDirExists = false;
+      }
+      if (projectsDirExists) {
+        throw new ProjectNotFoundError(`Project not found: ${slug}`);
+      }
+    }
+    throw error;
+  }
+
   const { data, content } = matter(rawContent);
   const frontmatter = await resolveLiveFrontmatter(data as ProjectFrontmatter);
 

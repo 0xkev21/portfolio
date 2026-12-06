@@ -1,5 +1,9 @@
 import { MDXRemote } from 'next-mdx-remote-client/rsc';
-import { getProject, getProjectList } from '@/lib/file-helpers';
+import {
+  getProject,
+  getProjectList,
+  ProjectNotFoundError,
+} from '@/lib/file-helpers';
 import { notFound } from 'next/navigation';
 import MaxWidthWrapper from '../components/MaxWidthWrapper';
 import { jetBrainsMono } from '@/lib/fonts';
@@ -51,10 +55,13 @@ export async function generateMetadata(
         images: [frontmatter.imagePath],
       },
     };
-  } catch {
-    return {
-      title: 'Project Not Found',
-    };
+  } catch (error) {
+    if (error instanceof ProjectNotFoundError) {
+      return {
+        title: 'Project Not Found',
+      };
+    }
+    throw error;
   }
 }
 
@@ -92,8 +99,11 @@ const ProjectPage = async ({ params }: Props) => {
   let project: Awaited<ReturnType<typeof getProject>>;
   try {
     project = await getProject(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    if (error instanceof ProjectNotFoundError) {
+      notFound();
+    }
+    throw error;
   }
 
   const { frontmatter, content, imageWidth, imageHeight } = project;
