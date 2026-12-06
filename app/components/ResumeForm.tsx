@@ -9,7 +9,7 @@ import {
   transition,
   viewport,
 } from '@/lib/animation-settings';
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { sendResume } from '../actions/sendResume';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 
@@ -19,6 +19,12 @@ const statusStyles = {
   idle: '',
 };
 
+const turnstileOptions = {
+  appearance: 'interaction-only',
+  theme: 'auto',
+  size: 'flexible',
+} as const;
+
 const ResumeForm = ({ ...delegated }) => {
   const [isPending, startTransition] = useTransition();
   const [state, setState] = useState({
@@ -26,32 +32,12 @@ const ResumeForm = ({ ...delegated }) => {
     result: 'idle',
   });
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const [widgetTheme, setWidgetTheme] = useState<'light' | 'dark'>('light');
+  const [isInteractive, setIsInteractive] = useState(false);
   const turnstileRef = useRef<TurnstileInstance | undefined>(undefined);
 
-  useEffect(() => {
-    const checkTheme = () => {
-      setWidgetTheme(
-        document.documentElement.classList.contains('dark') ? 'dark' : 'light',
-      );
-    };
-
-    checkTheme();
-
-    const observer = new MutationObserver(() => {
-      checkTheme();
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   const handleSubmit = (formData: FormData) => {
-    if (!turnstileToken) {
+    const token = turnstileToken ?? turnstileRef.current?.getResponse();
+    if (!token) {
       setState({
         message: 'Please wait for the security check to complete',
         result: 'error',
@@ -59,7 +45,7 @@ const ResumeForm = ({ ...delegated }) => {
       return;
     }
 
-    formData.append('turnstileToken', turnstileToken);
+    formData.append('turnstileToken', token);
     startTransition(async () => {
       try {
         const result = await sendResume(formData);
@@ -74,6 +60,7 @@ const ResumeForm = ({ ...delegated }) => {
         }
       } finally {
         setTurnstileToken(null);
+        setIsInteractive(false);
         turnstileRef.current?.reset();
       }
     });
@@ -115,18 +102,32 @@ const ResumeForm = ({ ...delegated }) => {
             {state.message}
           </p>
         )}
-        <Turnstile
-          ref={turnstileRef}
-          options={{ theme: widgetTheme, size: 'flexible' }}
-          siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
-          onSuccess={(token) => setTurnstileToken(token)}
-          onExpire={() => setTurnstileToken(null)}
-          onError={() => setTurnstileToken(null)}
-        />
-        <Button disabled={isPending} className="flex-1" type="primary">
-          <Send size={16} />
-          {isPending ? 'Sending...' : 'Request Resume (Automated)'}
-        </Button>
+        <div className="flex flex-col">
+          <Turnstile
+            ref={turnstileRef}
+            className={isInteractive ? 'mb-4 md:mb-6' : undefined}
+            options={turnstileOptions}
+            siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!}
+            onSuccess={(token) => {
+              setTurnstileToken(token);
+              setIsInteractive(false);
+            }}
+            onExpire={() => {
+              setTurnstileToken(null);
+              setIsInteractive(false);
+            }}
+            onError={() => {
+              setTurnstileToken(null);
+              setIsInteractive(false);
+            }}
+            onBeforeInteractive={() => setIsInteractive(true)}
+            onAfterInteractive={() => setIsInteractive(false)}
+          />
+          <Button disabled={isPending} className="w-full" type="primary">
+            <Send size={16} />
+            {isPending ? 'Sending...' : 'Request Resume (Automated)'}
+          </Button>
+        </div>
         <p className="text-sm text-center">
           Your details are only used to send the resume.
         </p>
